@@ -1,0 +1,2 @@
+rank,k_predictors,features,AIC_mean,AICc_mean,BIC_mean,delta_BIC,wBIC,AIC_n_ok,AICc_n_ok,BIC_n_ok,wBIC_norm
+1,1,Cv_un_sepal_w,483.2313,483.2759,490.4429,0,0.258301,100,100,100,1

@@ -1,0 +1,1302 @@
+---
+title: "7 Pelotons and LAI"
+author: "RLTremblay"
+date: "2025-10-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+
+library(tidyverse)
+library(ggeffects)
+library(readxl)
+Pelotons_Mixed <- read_excel("Pelotons_Mixed.xlsx")
+
+Pelotons_Mixed
+```
+
+
+```{r}
+rlt_theme <- theme(
+  axis.title.y = element_text(colour = "grey20", size = 10, face = "bold"),
+  axis.text.x = element_text(colour = "grey20", size = 10, face = "bold"),
+  axis.text.y = element_text(colour = "grey20", size = 15, face = "bold"),
+  axis.title.x = element_text(colour = "grey20", size = 15, face = "bold")
+) +
+  theme(
+    # Remover los border
+    panel.border = element_blank(),
+    # Remover las lineas
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank(),
+    # Remove el fondo del panel
+    panel.background = element_blank(),
+    # añadir lineas más gruesas
+    axis.line.x = element_line(colour = "black", linewidth = 1),
+    axis.line.y = element_line(colour = "black", linewidth = 1),
+    strip.text  = element_text(size = 14, face = "bold")
+  )
+
+diverging= c("#009392","#CF597E","#E9E29C", "#39B185","#EEB479" , "#9CCB86" )
+
+
+# --- 2. Combine them into a list object ---
+# This list can be added to the plot with a single '+'
+rlt_style_fill <- function() {
+  list(
+    rlt_theme,
+    scale_fill_manual(values = diverging)
+  )
+}
+
+
+rlt_style_colour <- function() {
+  list(
+    rlt_theme,
+    scale_colour_manual(values = diverging)
+  )
+}
+```
+
+
+
+Evaluate the relationship between LAI and Pelotons using a mixed effects model with plot as a random effect.
+
+```{r}
+
+names(Pelotons_Mixed)
+
+
+Pelotons_Mixed_drop <- Pelotons_Mixed %>%
+  select(Promedio_Pelotons, species, Densitometer_percent) %>%
+  mutate(LAI = Densitometer_percent / 100) %>%
+  mutate(LAI = if_else(LAI == 1, 0.9999, LAI)) %>%
+  mutate(LAI = if_else(LAI == 0, 0.0001, LAI)) %>%
+  drop_na()
+
+
+Pelotons_Mixed_drop
+
+```
+
+
+
+
+```{r}
+library(betareg)
+
+model_beta <- betareg(Promedio_Pelotons ~ LAI*species, data = Pelotons_Mixed_drop)
+summary(model_beta)
+
+
+
+library(ggeffects)
+
+
+
+pred <- ggpredict(model_beta, terms = c("LAI [all]", "species"))
+
+
+pred_df <- as.data.frame(pred)
+
+
+pred_df
+
+
+
+
+ggplot() +
+  geom_point(data = Pelotons_Mixed_drop, aes(x = LAI, y = Promedio_Pelotons, color = species), alpha = 0.5) +
+  geom_line(data = pred_df, aes(x = x, y = predicted, color = group), size = 1) +
+  geom_ribbon(data = pred_df, aes(x = x, ymin = conf.low, ymax = conf.high, fill = group), alpha = 0.2) +
+  labs(
+    title = "Beta Regression: Predicted vs. Observed",
+    x = "LAI",
+    y = "Average Pelotons",
+    color = "Species",
+    fill = "Species"
+  ) +
+  theme_minimal()
+
+
+#OR(model_beta)
+```
+
+
+Let do a model only for Campylocentrum fasciola
+
+```{r}
+Cf_drop=Pelotons_Mixed_drop %>% filter(species == "C. fasciola")
+
+model_beta_Cf <- betareg(Promedio_Pelotons ~ LAI, data = Cf_drop)
+summary(model_beta_Cf)
+pred_Cf <- ggpredict(model_beta_Cf, terms = c("LAI [all]"))
+
+pred_df_Cf <- as.data.frame(pred_Cf)
+
+pred_df_Cf
+ggplot() +
+  geom_point(data = Cf_drop, aes(x = LAI, y = Promedio_Pelotons), color = "blue", alpha = 0.5) +
+  geom_line(data = pred_df_Cf, aes(x = x, y = predicted), color = "darkblue", size = 1) +
+  geom_ribbon(data = pred_df_Cf, aes(x = x, ymin = conf.low, ymax = conf.high), fill = "lightblue", alpha = 0.2) +
+  labs(
+    title = "Beta Regression (C. fasciola): Predicted vs. Observed",
+    x = "LAI",
+    y = "Average Pelotons"
+  ) +
+  theme_minimal()
+
+
+ggplot(Cf_drop, aes(x = LAI, y = Promedio_Pelotons)) +
+  geom_point(color = "blue", alpha = 0.6) +
+  geom_smooth(method = "lm", se = TRUE, color = "darkblue") +
+  labs(title = "Linear Model: C. fasciola") +
+  theme_minimal()+
+  xlab("LAI")
+
+```
+
+Lets do a model only for Ionopsis satyrioides
+
+```{r}
+Is_drop=Pelotons_Mixed_drop %>% filter(species == "I. satyrioides")
+model_beta_Is <- betareg(Promedio_Pelotons ~ LAI, data = Is_drop)
+summary(model_beta_Is)
+pred_Is <- ggpredict(model_beta_Is, terms = c("LAI [all]"))
+pred_df_Is <- as.data.frame(pred_Is)
+pred_df_Is
+ggplot() +
+  geom_point(data = Is_drop, aes(x = LAI, y = Promedio_Pelotons), color = "green", alpha = 0.5) +
+  geom_line(data = pred_df_Is, aes(x = x, y = predicted), color = "darkgreen", size = 1) +
+  geom_ribbon(data = pred_df_Is, aes(x = x, ymin = conf.low, ymax = conf.high), fill = "lightgreen", alpha = 0.2) +
+  labs(
+    title = "Beta Regression (I. satyrioides): Predicted vs. Observed",
+    x = "LAI",
+    y = "Average Pelotons"
+  ) +
+  theme_minimal()
+```
+
+Lets do a model only for Ionopsis utricularioides
+
+
+
+```{r}
+Iu_drop=Pelotons_Mixed_drop %>% filter(species == "I. utricularioides")
+model_beta_Iu <- betareg(Promedio_Pelotons ~ LAI, data = Iu_drop)
+summary(model_beta_Iu)
+pred_Iu <- ggpredict(model_beta_Iu, terms = c("LAI [all]"))
+pred_df_Iu <- as.data.frame(pred_Iu)
+pred_df_Iu
+ggplot() +
+  geom_point(data = Iu_drop, aes(x = LAI, y = Promedio_Pelotons), color = "red", alpha = 0.5) +
+  geom_line(data = pred_df_Iu, aes(x = x, y = predicted), color = "darkred", size = 1) +
+  geom_ribbon(data = pred_df_Iu, aes(x = x, ymin = conf.low, ymax = conf.high), fill = "pink", alpha = 0.2) +
+  labs(
+    title = "Beta Regression (I. utricularioides): Predicted vs. Observed",
+    x = "LAI",
+    y = "Average Pelotons"
+  ) +
+  theme_minimal()
+
+```
+
+
+
+
+
+
+
+Calculate the odds ratio of the beta regression model with confidence intervals
+
+```{r}
+
+OR <- function(model) {
+  est <- coef(model)
+  se <- sqrt(diag(vcov(model)))
+  or <- exp(est)
+  lower <- exp(est - 1.96 * se)
+  upper <- exp(est + 1.96 * se)
+  data.frame(Estimate = est, OR = or, Lower_CI = lower, Upper_CI = upper)
+}
+
+OR(model_beta)
+
+
+```
+
+
+
+```{r}
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+
+# Coefficients from your beta regression model
+intercept <- -2.0806
+coef_LAI <- -0.04998
+coef_satyrioides <- 1.10569
+coef_utricularioides <- 0.40142
+
+# Create a sequence of LAI values
+lai_seq <- seq(0, 1, length.out = 100)
+
+# Create a data frame for each species
+df <- tibble(
+  LAI = rep(lai_seq, 3),
+  species = rep(c("C. fasciola", "I. satyrioides", "I. utricularioides"), each = length(lai_seq))
+) %>%
+  mutate(
+    logit = case_when(
+      species == "C. fasciola" ~ intercept + coef_LAI * LAI,
+      species == "I. satyrioides" ~ intercept + coef_LAI * LAI + coef_satyrioides,
+      species == "I. utricularioides" ~ intercept + coef_LAI * LAI + coef_utricularioides
+    ),
+    OR = exp(logit)
+  )
+
+# Plot
+ggplot(df, aes(x = LAI, y = OR, color = species)) +
+  geom_line(size = 1) +
+  labs(
+    title = "Odds Ratio of Peloton Abundance vs. LAI",
+    x = "Leaf Area Index (LAI)",
+    y = "Odds Ratio",
+    color = "Species"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+summary(model_beta)
+OR(model_beta)
+```
+
+
+```{r}
+
+range(Pelotons_Mixed_drop$LAI)
+library(tibble)
+library(dplyr)
+library(ggplot2)
+
+# Example coefficient values and standard errors
+intercept <- -1.8066716
+coef_LAI <- -0.5245229
+coef_satyrioides <- 0.9387833
+coef_utricularioides <- 0.4412901
+
+# Standard errors (example values)
+se_intercept <- 0.1742 
+se_coef_LAI <- 0.2662
+se_satyrioides <- 0.3769
+se_utricularioides <- 0.4427
+
+# LAI sequence
+lai_seq <- seq(0, 1, length.out = 100)
+
+# Create data frame
+df <- tibble(
+  LAI = rep(lai_seq, 3),
+  species = rep(c("C. fasciola", "I. satyrioides", "I. utricularioides"), each = length(lai_seq))
+) %>%
+  mutate(
+    logit = case_when(
+      species == "C. fasciola" ~ intercept + coef_LAI * LAI,
+      species == "I. satyrioides" ~ intercept + coef_LAI * LAI + coef_satyrioides,
+      species == "I. utricularioides" ~ intercept + coef_LAI * LAI + coef_utricularioides
+    ),
+    se_logit = case_when(
+      species == "C. fasciola" ~ sqrt(se_intercept^2 + (LAI^2 * se_coef_LAI^2)),
+      species == "I. satyrioides" ~ sqrt(se_intercept^2 + (LAI^2 * se_coef_LAI^2) + se_satyrioides^2),
+      species == "I. utricularioides" ~ sqrt(se_intercept^2 + (LAI^2 * se_coef_LAI^2) + se_utricularioides^2)
+    ),
+    OR = exp(logit),
+    OR_lower = exp(logit - 1.96 * se_logit),
+    OR_upper = exp(logit + 1.96 * se_logit)
+  )
+
+# Plot with confidence intervals
+ggplot(df, aes(x = LAI, y = OR, color = species, fill = species)) +
+  geom_line(size = 1) +
+ #geom_ribbon(aes(ymin = OR_lower, ymax = OR_upper), alpha = 0.2, color = NA) +
+  labs(
+    title = "Odds Ratio of Peloton Abundance vs. LAI",
+    x = "Leaf Area Index (LAI)",
+    y = "Odds Ratio",
+    color = "Species",
+    fill = "Species"
+  ) +
+  theme_minimal()
+```
+
+ggplot(Pelotons_Mixed, aes(x = Promedio_Pelotons, y = reproductive_effort, group = species, colour = species)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "glm", method.args = list(family = "poisson"), se = TRUE)+
+  labs(
+    #title = "Poisson Regression Model: Scars Numbers",
+    x = "Average proportion of pelotons",
+    y = "Reproductive Effort"
+  ) +
+  facet_wrap(. ~ species, scales = "free") +
+  theme_minimal() +
+  theme(legend.position = "none")+
+  rlt_style_colour()
+
+```{r}
+model_lm <- lm(Promedio_Pelotons ~ LAI * species, data = Pelotons_Mixed_drop)
+summary(model_lm)
+
+
+ggplot() +
+  geom_point(data = Pelotons_Mixed_drop, aes(x = LAI, y = Promedio_Pelotons, color = species), alpha = 0.5) +
+  geom_smooth(data = Pelotons_Mixed_drop, aes(x = LAI, y = Promedio_Pelotons, color = species), method = "lm", se = TRUE) +
+  labs(
+    x = "Canopy Cover",
+    y = "Mean Proportion Pelotons",
+    color = "Species"
+  ) +
+  facet_wrap(~species)+
+  theme_minimal() +
+  rlt_style_colour()+
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))+
+  theme(legend.position = "none")
+
+ggsave("Pelotons_LAI_beta.png")
+
+# Save at higher resolution (e.g., 300 dpi for publication quality)
+ggsave(
+  filename = "Pelotons_Canopy_cover_beta.png",
+  plot = last_plot(),      # or specify your plot object
+  width = 8,               # width in inches
+  height = 6,              # height in inches
+  dpi = 600                # resolution in dots per inch
+)
+
+```
+
+
+
+Beta reg model
+
+
+```{r}
+
+# Packages
+library(betareg)
+library(dplyr)
+library(ggplot2)
+
+# Ensure response in (0,1). If you have 0 or 1, use a small adjustment:
+epsilon <- 1e-6
+Pelotons_Mixed_drop <- Pelotons_Mixed_drop %>%
+  mutate(Pelotons_beta = pmin(pmax(Promedio_Pelotons, epsilon), 1 - epsilon))
+
+# Fit beta regression; default link for mean is logit
+# Mean submodel: Pelotons_beta ~ LAI * species
+# (You can also model precision phi via . | predictors, if needed)
+model_br <- betareg(Pelotons_beta ~ LAI * species, data = Pelotons_Mixed_drop)
+
+summary(model_br)
+
+```
+
+Create the prediction grid  and CI
+```{r}
+
+
+# Ensure species levels match
+Pelotons_Mixed_drop$species <- factor(Pelotons_Mixed_drop$species)
+species_levels <- levels(Pelotons_Mixed_drop$species)
+
+lai_seq <- seq(min(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               max(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               length.out = 200)
+
+newdat <- Pelotons_Mixed_drop %>%
+  dplyr::distinct(species) %>%
+  dplyr::mutate(species = factor(species, levels = species_levels)) %>%
+  tidyr::crossing(LAI = lai_seq)
+
+# --- Build model matrix for MEAN submodel (without response) ---
+TT_mean   <- terms(model_br, model = "mean")       # terms for the mean submodel
+TT_noy    <- delete.response(TT_mean)              # remove response from terms
+X         <- model.matrix(TT_noy, data = newdat,
+                          contrasts.arg = model_br$contrasts$mean)
+
+# Coefs and vcov for mean submodel
+beta_mean <- coef(model_br, model = "mean")
+V_mean    <- vcov(model_br, model = "mean")
+
+# Linear predictor and SE on link scale
+eta    <- as.numeric(X %*% beta_mean)
+se_eta <- sqrt(rowSums((X %*% V_mean) * X))
+
+# Transform to response scale + 95% CI
+newdat <- newdat %>%
+  dplyr::mutate(
+    fit = plogis(eta),
+    lwr = plogis(eta - 1.96 * se_eta),
+    upr = plogis(eta + 1.96 * se_eta)
+  )
+
+# Plot
+
+library(ggplot2)
+library(scales)  # for alpha()
+
+ggplot() +
+  geom_point(
+    data = Pelotons_Mixed_drop,
+    aes(x = LAI, y = Pelotons_beta, color = species),
+    alpha = 0.5
+  ) +
+  geom_ribbon(
+    data = newdat,
+    aes(x = LAI, ymin = lwr, ymax = upr, fill = species),
+    alpha = 0.20, color = NA
+  ) +
+  geom_line(
+    data = newdat,
+    aes(x = LAI, y = fit, color = species),
+    linewidth = 1
+  ) +
+  labs(
+    x = "Leaf Area Index (LAI)",
+    y = "Mean Proportion Pelotons",
+    color = "Species", fill = "Species"
+  ) +
+  facet_wrap(~ species) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  theme_minimal() +
+  rlt_style_colour() +   # applies rlt_theme + scale_colour_manual(values = diverging)
+  rlt_style_fill() +     # applies rlt_theme + scale_fill_manual(values = diverging)
+  theme(legend.position = "none")
+
+
+
+ggsave("Pelotons_LAI_beta_facet_2025_01.png")
+
+```
+
+Marginal effect of the beta reg model
+
+```{r}
+
+library(dplyr)
+library(tidyr)
+library(betareg)
+
+# 0) Response strictly in (0,1)
+epsilon <- 1e-6
+Pelotons_Mixed_drop <- Pelotons_Mixed_drop %>%
+  mutate(Pelotons_beta = pmin(pmax(Promedio_Pelotons, epsilon), 1 - epsilon),
+         species = factor(species))  # ensure factor
+
+# 1) Fit beta regression (logit link by default)
+model_br <- betareg(Pelotons_beta ~ LAI * species, data = Pelotons_Mixed_drop)
+
+# 2) Terms and contrasts for the MEAN submodel; remove response
+TT_mean <- terms(model_br, model = "mean")
+TT_noy  <- delete.response(TT_mean)
+
+# 3) Design matrix for original data (for ME at observed points)
+X <- model.matrix(TT_noy, data = Pelotons_Mixed_drop,
+                  contrasts.arg = model_br$contrasts$mean)
+
+# 4) Coefficients and vcov for MEAN submodel
+beta_mean <- coef(model_br, model = "mean")
+V_mean    <- vcov(model_br, model = "mean")
+
+# 5) Fitted values on link and response scales
+eta_hat <- as.numeric(X %*% beta_mean)
+mu_hat  <- plogis(eta_hat)                    # response-scale mean
+
+# 6) Identify columns in X associated with LAI terms (main + interactions)
+#    This is robust to your factor coding and level names.
+lai_cols <- grepl("^LAI$", colnames(X)) | grepl("^LAI:", colnames(X))
+
+X_LAI      <- X[, lai_cols, drop = FALSE]     # design submatrix for LAI effects
+beta_LAI   <- beta_mean[lai_cols]             # corresponding coefficients
+
+# 7) Slope on LINK scale: d(eta)/d(LAI) = X_LAI %*% beta_LAI (vectorized)
+slope_link <- as.numeric(X_LAI %*% beta_LAI)
+
+# 8) Marginal effect on RESPONSE scale: d(mu)/d(LAI) = slope_link * mu * (1 - mu)
+me_LAI <- slope_link * mu_hat * (1 - mu_hat)
+
+# 9) (Optional) Delta-method SE and 95% CI for marginal effects
+#    For each row i, the gradient wrt beta is g_i = mu'(eta_i) * d(eta)/d(beta),
+#    where mu'(eta) = mu*(1-mu) and d(eta)/d(beta) = X_i. To isolate LAI effect
+#    derivative wrt LAI, we use chain rule with ∂eta/∂LAI = slope_link_i and
+#    ∂eta/∂beta = X_i; the gradient for ME wrt beta is:
+#    grad_i = (mu*(1-mu)) * (1 - 2*mu) * slope_link_i * X_i  +  (mu*(1-mu)) * X_LAI_i
+#    A simpler, numerically stable approach is to approximate ME CIs by
+#    propagating uncertainty of eta using finite differences. If you want full
+#    analytic CIs, I can provide a function; here we summarize ME without CIs.
+
+Pelotons_Mixed_drop <- Pelotons_Mixed_drop %>%
+  mutate(mu_hat = mu_hat,
+         me_LAI = me_LAI)
+
+# 10) Summaries by species
+me_summary <- Pelotons_Mixed_drop %>%
+  group_by(species) %>%
+  summarize(
+    mean_ME_LAI = mean(me_LAI, na.rm = TRUE),
+    median_ME_LAI = median(me_LAI, na.rm = TRUE),
+    q25_ME_LAI = quantile(me_LAI, 0.25, na.rm = TRUE),
+    q75_ME_LAI = quantile(me_LAI, 0.75, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+me_summary
+
+                
+```
+
+
+```{r}
+
+library(ggplot2)
+
+ggplot(Pelotons_Mixed_drop, aes(x = LAI, y = me_LAI, color = species)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(se = FALSE) +
+  labs(x = "Leaf Area Index (LAI)",
+       y = "Marginal effect of LAI on mean proportion (betareg)") +
+  theme_minimal()
+``
+
+```
+
+```{r}
+
+lai_seq <- seq(min(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               max(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               length.out = 200)
+
+species_levels <- levels(Pelotons_Mixed_drop$species)
+
+newdat <- tibble(species = factor(species_levels, levels = species_levels)) %>%
+  tidyr::crossing(LAI = lai_seq)
+
+X_new     <- model.matrix(TT_noy, data = newdat,
+                          contrasts.arg = model_br$contrasts$mean)
+eta_new   <- as.numeric(X_new %*% beta_mean)
+mu_new    <- plogis(eta_new)
+
+lai_cols_new <- grepl("^LAI$", colnames(X_new)) | grepl("^LAI:", colnames(X_new))
+X_LAI_new    <- X_new[, lai_cols_new, drop = FALSE]
+beta_LAI     <- beta_mean[lai_cols_new]
+slope_link_new <- as.numeric(X_LAI_new %*% beta_LAI)
+me_LAI_new     <- slope_link_new * mu_new * (1 - mu_new)
+
+plotdat <- newdat %>%
+  mutate(mu = mu_new, me_LAI = me_LAI_new)
+
+ggplot(plotdat, aes(x = LAI, y = me_LAI, color = species)) +
+  geom_line(linewidth = 1) +
+  labs(x = "Leaf Area Index (LAI)",
+       y = "Marginal effect of LAI (response scale)",
+       color = "Species") +
+  theme_minimal()
+
+```
+
+
+```{r}
+
+# Packages
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(betareg)
+
+# 1) Ensure response is strictly in (0,1)
+epsilon <- 1e-6
+Pelotons_Mixed_drop <- Pelotons_Mixed_drop %>%
+  mutate(
+    Pelotons_beta = pmin(pmax(Promedio_Pelotons, epsilon), 1 - epsilon),
+    species = factor(species)  # enforce factor
+  )
+
+# 2) Fit beta regression (logit link by default)
+model_br <- betareg(Pelotons_beta ~ LAI * species, data = Pelotons_Mixed_drop)
+
+# 3) Create a smooth LAI grid for each species (facet-ready)
+lai_seq <- seq(min(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               max(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               length.out = 200)
+species_levels <- levels(Pelotons_Mixed_drop$species)
+
+newdat <- tibble(species = factor(species_levels, levels = species_levels)) %>%
+  crossing(LAI = lai_seq)
+
+# 4) Build model matrix for MEAN submodel (without response)
+TT_mean <- terms(model_br, model = "mean")
+TT_noy  <- delete.response(TT_mean)
+
+X_new <- model.matrix(TT_noy, data = newdat,
+                      contrasts.arg = model_br$contrasts$mean)
+
+# 5) Coefficients and covariance for MEAN submodel
+beta_mean <- coef(model_br, model = "mean")
+V_mean    <- vcov(model_br, model = "mean")
+
+# 6) Fitted values on link and response scales
+eta_new <- as.numeric(X_new %*% beta_mean)
+mu_new  <- plogis(eta_new)                  # response-scale mean
+
+# 7) Identify LAI-related columns (main + interactions)
+lai_cols_new <- grepl("^LAI$", colnames(X_new)) | grepl("^LAI:", colnames(X_new))
+
+X_LAI_new   <- X_new[, lai_cols_new, drop = FALSE]   # design submatrix for LAI terms
+beta_LAI    <- beta_mean[lai_cols_new]               # corresponding coefficients
+
+# d(eta)/d(LAI) (link-scale slope), row-wise
+slope_link_new <- as.numeric(X_LAI_new %*% beta_LAI)
+
+# 8) Marginal effects on response scale
+me_LAI_new <- slope_link_new * mu_new * (1 - mu_new)
+
+# 9) Delta-method SEs for marginal effects
+# Build S (same shape as X_new): zeros, with LAI columns filled by X_LAI_new
+S <- matrix(0, nrow = nrow(X_new), ncol = ncol(X_new))
+S[, lai_cols_new] <- X_LAI_new
+
+# Vectorized gradient: G = (a*(1-2*mu)*b) * X_new + a * S
+a <- mu_new * (1 - mu_new)
+scalar1 <- a * (1 - 2 * mu_new) * slope_link_new
+
+G <- sweep(X_new, 1, scalar1, `*`) + sweep(S, 1, a, `*`)  # n x p
+
+# Variance via diag(G V G^T): rowSums((G %*% V) * G)
+GV     <- G %*% V_mean
+var_ME <- rowSums(GV * G)
+se_ME  <- sqrt(pmax(var_ME, 0))  # guard against tiny negatives from numerics
+
+# 10) 95% CI
+lwr <- me_LAI_new - 1.96 * se_ME
+upr <- me_LAI_new + 1.96 * se_ME
+
+plotdat <- newdat %>%
+  mutate(
+    me_LAI = me_LAI_new,
+    lwr = lwr, upr = upr
+  )
+
+# 11) Plot: marginal effects + 95% CI ribbons by species
+ggplot(plotdat, aes(x = LAI, y = me_LAI, color = species)) +
+  geom_ribbon(aes(ymin = lwr, ymax = upr, fill = species),
+              alpha = 0.15, color = NA) +
+  geom_line(linewidth = 1) +
+  labs(
+    x = "Leaf Area Index (LAI)",
+    y = "Marginal effect of LAI on mean proportion (betareg)",
+    color = "Species", fill = "Species"
+  ) +
+  facet_wrap(~ species) +
+  theme_minimal() +
+  # If you have a custom style:
+  # rlt_style_colour() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        legend.position = "none")
+
+```
+
+
+
+Ste Up 
+
+```{r}
+
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(betareg)
+
+# Ensure response strictly in (0,1) and species is factor
+epsilon <- 1e-6
+Pelotons_Mixed_drop <- Pelotons_Mixed_drop %>%
+  mutate(
+    Pelotons_beta = pmin(pmax(Promedio_Pelotons, epsilon), 1 - epsilon),
+    species = factor(species)
+  )
+
+# Fit the mean-submodel (default logit link)
+model_br <- betareg(Pelotons_beta ~ LAI * species, data = Pelotons_Mixed_drop)
+
+# Terms for the mean submodel (remove response)
+TT_mean <- terms(model_br, model = "mean")
+TT_noy  <- delete.response(TT_mean)
+
+# Build a smooth grid for LAI per species (for clean overlays)
+lai_seq <- seq(min(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               max(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               length.out = 200)
+species_levels <- levels(Pelotons_Mixed_drop$species)
+
+newdat <- tibble(species = factor(species_levels, levels = species_levels)) %>%
+  crossing(LAI = lai_seq)
+
+# Design matrix for the grid
+X_new <- model.matrix(TT_noy, data = newdat,
+                      contrasts.arg = model_br$contrasts$mean)
+
+# Mean-submodel coefficients & covariance
+beta_mean <- coef(model_br, model = "mean")
+V_mean    <- vcov(model_br, model = "mean")
+
+# Fitted on link & response scales for the grid
+eta_new <- as.numeric(X_new %*% beta_mean)
+mu_new  <- plogis(eta_new)
+
+# Identify LAI-related columns (main + interactions)
+lai_cols_new <- grepl("^LAI$", colnames(X_new)) | grepl("^LAI:", colnames(X_new))
+X_LAI_new    <- X_new[, lai_cols_new, drop = FALSE]
+beta_LAI     <- beta_mean[lai_cols_new]
+
+# Link-scale slope: d(eta)/d(LAI) for each grid row
+slope_link_new <- as.numeric(X_LAI_new %*% beta_LAI)
+
+# Marginal effect on response scale
+me_LAI_new <- slope_link_new * mu_new * (1 - mu_new)
+
+# Delta-method SE for ME (matrix calculus; vectorized)
+S <- matrix(0, nrow = nrow(X_new), ncol = ncol(X_new))
+S[, lai_cols_new] <- X_LAI_new
+
+a <- mu_new * (1 - mu_new)
+scalar1 <- a * (1 - 2 * mu_new) * slope_link_new
+G <- sweep(X_new, 1, scalar1, `*`) + sweep(S, 1, a, `*`)   # gradient wrt beta
+
+GV     <- G %*% V_mean
+var_ME <- rowSums(GV * G)
+se_ME  <- sqrt(pmax(var_ME, 0))
+lwr    <- me_LAI_new - 1.96 * se_ME
+upr    <- me_LAI_new + 1.96 * se_ME
+
+plotdat <- newdat %>%
+  mutate(mu = mu_new, slope_link = slope_link_new,
+         me_LAI = me_LAI_new, lwr = lwr, upr = upr)
+
+```
+
+
+Data coverage
+
+```{r}
+
+# Histogram by species (facets) + rug to show exact observations
+p_coverage_hist <- ggplot(Pelotons_Mixed_drop, aes(x = LAI, fill = species)) +
+  geom_histogram(bins = 30, color = "white", alpha = 0.6) +
+  geom_rug(aes(color = species), alpha = 0.4, sides = "b") +
+  facet_wrap(~ species, scales = "free_y") +
+  labs(x = "Leaf Area Index (LAI)", y = "Count",
+       title = "Data coverage by species across LAI") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+# Density lines (alternative view)
+p_coverage_density <- ggplot(Pelotons_Mixed_drop, aes(x = LAI, color = species)) +
+  geom_density(linewidth = 1) +
+  facet_wrap(~ species, scales = "free_y") +
+  labs(x = "LAI", y = "Density",
+       title = "Sample density across LAI (by species)") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+p_coverage_hist
+p_coverage_density
+
+
+```
+
+Sensitivity overlay 
+```{r}
+
+p_sensitivity <- ggplot(plotdat, aes(x = LAI, y = slope_link, color = species)) +
+  geom_hline(yintercept = 0, linetype = 2, color = "grey50") +
+  geom_line(linewidth = 1) +
+  facet_wrap(~ species, scales = "free_y") +
+  labs(x = "LAI",
+       y = expression(paste("Link-scale slope  ", partialdiff(eta, LAI))),
+       title = "Sensitivity: link-scale slope d(eta)/d(LAI) by species") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+p_sensitivity
+
+```
+non-linear effect
+
+```{r}
+
+ggplot(plotdat, aes(x = LAI, y = mu*(1 - mu), color = species)) +
+  geom_line(linewidth = 1) +
+  facet_wrap(~ species) +
+  labs(x = "LAI", y = expression(mu*(1-mu)),
+       title = "Scaling factor on response scale") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+```
+
+
+Diagnostic & precision modelin: is the model adequete?
+
+```{r}
+
+# betareg has plot methods: residual diagnostics, etc.
+par(mfrow = c(2, 2))
+plot(model_br)
+par(mfrow = c(1, 1))
+
+# Pearson residuals vs. fitted (quick look)
+res <- residuals(model_br, type = "pearson")
+fit <- fitted(model_br)
+
+
+
+# Option A: using scales (remember to load the package)
+library(scales)
+plot(fit, res, pch = 16, col = scales::alpha("black", 0.5))
+abline(h = 0, lty = 2)
+
+# Option B: base R only (no extra packages)
+plot(fit, res, pch = 16, col = rgb(0, 0, 0, alpha = 0.5))
+abline(h = 0, lty = 2)
+
+
+```
+```{r}
+
+p_me <- ggplot(plotdat, aes(x = LAI, y = me_LAI, color = species)) +
+  geom_ribbon(aes(ymin = lwr, ymax = upr, fill = species),
+              alpha = 0.15, color = NA) +
+  geom_line(linewidth = 1) +
+  facet_wrap(~ species) +
+  labs(
+    x = "Leaf Area Index (LAI)",
+    y = "Marginal effect of LAI on mean proportion (betareg)",
+    color = "Species", fill = "Species"
+  ) +
+  theme_minimal() +
+  # rlt_style_colour() +           # if available in your environment
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        legend.position = "none")
+
+p_me
+
+# Export with journal-ready resolution
+ggsave("Fig_MarginalEffects_LAI.png", p_me, width = 7, height = 5, dpi = 600)
+
+```
+
+
+```{r}
+
+marginal_effect_ci_betareg <- function(model, data, var, grid_list) {
+  # model: betareg object
+  # data: original data frame used to fit the model (for factor levels)
+  # var: character name of the numeric predictor (e.g., "LAI")
+  # grid_list: list like list(LAI = seq(...), species = levels(...))
+  # returns: tibble with grid, ME, lwr, upr
+}
+
+```
+
+
+
+
+A) betareg with natural splines for LAI (per species), and ME + 95% CI
+This approach uses betareg with a spline basis for LAI and a species interaction. We compute marginal effects on the response scale via the chain rule:
+MELAI(x)  =  ∂μ∂LAI  =  (∂η∂LAI)⋅μ(1−μ),η=Xβ,  μ=logit−1(η)\mathrm{ME}_{\text{LAI}}(x) \;=\; \frac{\partial \mu}{\partial \text{LAI}} \;=\; \Big(\frac{\partial \eta}{\partial \text{LAI}}\Big)\cdot \mu(1-\mu), \quad \eta = X\beta, \; \mu=\text{logit}^{-1}(\eta)MELAI​(x)=∂LAI∂μ​=(∂LAI∂η​)⋅μ(1−μ),η=Xβ,μ=logit−1(η)
+For splines, we get ∂η/∂LAI\partial\eta/\partial \text{LAI}∂η/∂LAI numerically via a central finite difference on the link scale. Then we apply the delta method to get SEs and 95% CIs using vcov(β)\text{vcov}(\beta)vcov(β).
+
+
+```{r}
+
+# --- Packages ---
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(betareg)
+library(splines)
+
+# --- 1) Prepare data (squeeze to (0,1) if needed) ---
+epsilon <- 1e-6
+Pelotons_Mixed_drop <- Pelotons_Mixed_drop %>%
+  mutate(
+    Pelotons_beta = pmin(pmax(Promedio_Pelotons, epsilon), 1 - epsilon),
+    species = factor(species)
+  )
+
+# --- 2) Fit betareg with a smooth for LAI (natural splines) and interaction with species ---
+# df controls flexibility; adjust (e.g., 4–6) based on diagnostics/AIC
+model_br_spline <- betareg(
+  Pelotons_beta ~ ns(LAI, df = 4) * species,
+  data = Pelotons_Mixed_drop
+)
+
+summary(model_br_spline)  # check terms, significance, and pseudo-R^2
+
+# --- 3) Build a prediction grid (LAI x species) ---
+lai_seq <- seq(min(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               max(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               length.out = 200)
+species_levels <- levels(Pelotons_Mixed_drop$species)
+
+newdat <- tibble(species = factor(species_levels, levels = species_levels)) %>%
+  crossing(LAI = lai_seq)
+
+# --- 4) Model matrix for the mean submodel (no response) ---
+TT_mean <- terms(model_br_spline, model = "mean")
+TT_noy  <- delete.response(TT_mean)
+
+X       <- model.matrix(TT_noy, data = newdat,
+                        contrasts.arg = model_br_spline$contrasts$mean)
+beta    <- coef(model_br_spline, model = "mean")
+V       <- vcov(model_br_spline, model = "mean")
+
+# --- 5) Fitted link and response ---
+eta <- as.numeric(X %*% beta)
+mu  <- plogis(eta)
+
+# --- 6) Numerical derivative on link scale: d(eta)/d(LAI) via central difference ---
+h <- diff(range(lai_seq)) / 1000  # small step, adjust if necessary
+
+newdat_plus  <- newdat %>% mutate(LAI = LAI + h)
+newdat_minus <- newdat %>% mutate(LAI = LAI - h)
+
+X_plus  <- model.matrix(TT_noy, data = newdat_plus,
+                        contrasts.arg = model_br_spline$contrasts$mean)
+X_minus <- model.matrix(TT_noy, data = newdat_minus,
+                        contrasts.arg = model_br_spline$contrasts$mean)
+
+eta_plus  <- as.numeric(X_plus  %*% beta)
+eta_minus <- as.numeric(X_minus %*% beta)
+
+slope_link <- (eta_plus - eta_minus) / (2*h)  # d(eta)/d(LAI)
+
+# --- 7) Marginal effects on response scale ---
+me <- slope_link * mu * (1 - mu)
+
+# --- 8) Delta-method SE for ME and 95% CI ---
+# Gradient wrt beta:
+# g_i = mu*(1-mu)*(1-2*mu)*slope_link * X_i  +  mu*(1-mu) * S_i
+# where S_i = (X_plus_i - X_minus_i)/(2*h)
+S <- (X_plus - X_minus) / (2*h)
+a <- mu * (1 - mu)
+scalar1 <- a * (1 - 2 * mu) * slope_link
+G <- sweep(X, 1, scalar1, `*`) + sweep(S, 1, a, `*`)
+
+GV     <- G %*% V
+var_ME <- rowSums(GV * G)
+se_ME  <- sqrt(pmax(var_ME, 0))
+
+lwr <- me - 1.96 * se_ME
+upr <- me + 1.96 * se_ME
+
+plotdat_br <- newdat %>%
+  mutate(me = me, lwr = lwr, upr = upr)
+
+# --- 9) Plot marginal effects + ribbons (facetted by species) ---
+ggplot(plotdat_br, aes(x = LAI, y = me, color = species)) +
+  geom_ribbon(aes(ymin = lwr, ymax = upr, fill = species),
+              alpha = 0.15, color = NA) +
+  geom_line(linewidth = 1) +
+  facet_wrap(~ species) +
+  labs(x = "Leaf Area Index (LAI)",
+       y = "Marginal effect of LAI on mean proportion (betareg + ns)",
+       color = "Species", fill = "Species") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        legend.position = "none")
+
+```
+
+Alterntaive #2.
+
+mgcv::gam(family = betar) with penalized smooths and ME + 95% CI
+This route is often simpler for smooths because mgcv handles smoothing selection, φ estimation, and diagnostics. We’ll fit species‑specific smooths using s(LAI, by = species) and compute derivatives (link‑scale slopes) with gratia::derivatives(). Then we convert to response‑scale marginal effects by multiplying by μ(1−μ)\mu(1-\mu)μ(1−μ). [rdocumentation.org], [rdrr.io], [gavinsimps....github.io]
+```{r}
+
+# ---- Packages ----
+library(mgcv)       # penalized smooths + beta family
+library(gratia)     # derivatives + diagnostics for mgcv
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+# ---- 1) Data prep ----
+# Ensure species is factor; response in (0,1). If you have exact 0/1,
+# betar will reset them using eps; you can also pre-squeeze if you prefer.
+Pelotons_Mixed_drop <- Pelotons_Mixed_drop %>%
+  mutate(species = factor(species))
+
+# ---- 2) Fit beta GAM (logit link) with species-specific smooths ----
+# k controls spline basis dimension; adjust after checking EDF.
+gam_br <- gam(
+  Promedio_Pelotons ~ s(LAI, by = species, k = 6) + species,
+  family = betar(link = "logit"),
+  data   = Pelotons_Mixed_drop
+)
+
+# Optional diagnostics (qq, residuals, k-index, etc.)
+appraise(gam_br)  # from gratia; check for misspecification
+# Also inspect: summary(gam_br)
+
+# ---- 3) Build LAI grid by species ----
+lai_seq <- seq(min(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               max(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               length.out = 200)
+species_levels <- levels(Pelotons_Mixed_drop$species)
+
+grid <- tibble(species = factor(species_levels, levels = species_levels)) %>%
+  crossing(LAI = lai_seq)
+
+# ---- 4) Helper to compute derivatives per species smooth safely ----
+# mgcv names the smooths like "s(LAI):speciesC. fasciola", one per level.
+smooth_names <- paste0("s(LAI):species", species_levels)
+
+der_list <- vector("list", length(smooth_names))
+pred_list <- vector("list", length(smooth_names))
+
+for (i in seq_along(smooth_names)) {
+  sp  <- species_levels[i]
+  sel <- smooth_names[i]
+
+  # Sub-grid for this species
+  grid_i <- grid %>% filter(species == sp)
+
+  # Derivatives on link scale (with pointwise 95% CI)
+  # Use the modern 'select' argument; interval can be "confidence" or "simultaneous"
+  der_i <- derivatives(gam_br, data = grid_i, select = sel,
+                       type = "central", interval = "confidence", level = 0.95)
+
+  # Standardize column names in case of version differences
+  if (!"derivative" %in% names(der_i)) {
+    if ("deriv" %in% names(der_i)) der_i <- der_i %>% rename(derivative = deriv)
+    else stop("No 'derivative' column returned by gratia::derivatives(). Check package version.")
+  }
+  if (!"lower" %in% names(der_i) || !"upper" %in% names(der_i)) {
+    # Older versions might use different names; adapt if needed
+    # (uncomment & adjust if your version differs)
+    # der_i <- der_i %>% rename(lower = lower_ci, upper = upper_ci)
+  }
+
+  # Predictions on response scale at the same grid points
+  mu_i <- predict(gam_br, newdata = grid_i, type = "response")
+
+  # Bind predictions for later transformation
+  pred_i <- grid_i %>% mutate(mu = mu_i, smooth = sel)
+
+  der_list[[i]]  <- der_i
+  pred_list[[i]] <- pred_i
+}
+
+der_all  <- bind_rows(der_list)
+pred_all <- bind_rows(pred_list)
+
+# Make sure we have LAI and species in 'der_all' (gratia returns covariate columns)
+# If not, re-join on the index
+if (!"LAI" %in% names(der_all)) {
+  # derivatives() should carry 'data' columns, but just in case:
+  der_all <- der_all %>%
+    bind_cols(pred_all %>% select(LAI, species))
+}
+
+# ---- 5) Convert to response-scale marginal effects + 95% CI ----
+plotdat <- der_all %>%
+  left_join(pred_all %>% select(LAI, species, mu, smooth), by = c("LAI", "species")) %>%
+  mutate(
+    me  = derivative * mu * (1 - mu),
+    lwr = lower      * mu * (1 - mu),
+    upr = upper      * mu * (1 - mu)
+  ) %>%
+  select(LAI, species, me, lwr, upr)
+
+# ---- 6) Plot: ME curves + ribbons by species ----
+p_me <- ggplot(plotdat, aes(x = LAI, y = me, color = species)) +
+  geom_ribbon(aes(ymin = lwr, ymax = upr, fill = species),
+              alpha = 0.15, color = NA) +
+  geom_line(linewidth = 1) +
+  facet_wrap(~ species) +
+  labs(x = "Leaf Area Index (LAI)",
+       y = "Marginal effect of LAI on mean proportion (GAM beta)",
+       color = "Species", fill = "Species") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        legend.position = "none")
+
+p_me
+
+```
+
+```{r}
+
+library(mgcv)
+library(gratia)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+# 1) Fit (adjust eps if you have many 0/1s)
+Pelotons_Mixed_drop <- Pelotons_Mixed_drop %>% mutate(species = factor(species))
+gam_br <- gam(
+  Promedio_Pelotons ~ s(LAI, by = species, k = 6) + species,
+  family = betar(link = "logit", eps = .Machine$double.eps * 1000),
+  data   = Pelotons_Mixed_drop
+)
+
+# 2) Grid
+lai_seq <- seq(min(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               max(Pelotons_Mixed_drop$LAI, na.rm = TRUE),
+               length.out = 200)
+species_levels <- levels(Pelotons_Mixed_drop$species)
+grid <- tidyr::crossing(species = factor(species_levels, levels = species_levels),
+                        LAI = lai_seq)
+
+# 3) Derivatives per species smooth (use 'select' per gratia >= 0.8.9)
+smooth_names <- paste0("s(LAI):species", species_levels)
+der_list <- vector("list", length(smooth_names))
+pred_list <- vector("list", length(smooth_names))
+
+for (i in seq_along(smooth_names)) {
+  sp  <- species_levels[i]
+  sel <- smooth_names[i]
+  grid_i <- dplyr::filter(grid, species == sp)
+
+  der_i <- derivatives(gam_br, data = grid_i, select = sel,
+                       type = "central", interval = "confidence", level = 0.95)
+
+  # Normalize column names if your gratia version differs
+  if (!"derivative" %in% names(der_i)) {
+    if ("deriv" %in% names(der_i)) der_i <- dplyr::rename(der_i, derivative = deriv)
+    else stop("No 'derivative' column returned by gratia::derivatives(); check package version.")
+  }
+
+  mu_i <- predict(gam_br, newdata = grid_i, type = "response")
+  pred_list[[i]] <- dplyr::mutate(grid_i, mu = mu_i, smooth = sel)
+  der_list[[i]]  <- der_i
+}
+
+der_all  <- dplyr::bind_rows(der_list)
+pred_all <- dplyr::bind_rows(pred_list)
+
+# 4) Join and map to response-scale ME (+ CI)
+plotdat <- der_all %>%
+  dplyr::left_join(pred_all, by = c("LAI", "species")) %>%
+  dplyr::mutate(
+    me  = derivative * mu * (1 - mu),
+    lwr = lower      * mu * (1 - mu),
+    upr = upper      * mu * (1 - mu)
+  ) %>%
+  dplyr::select(LAI, species, me, lwr, upr)
+
+# 5) Plot
+ggplot(plotdat, aes(x = LAI, y = me, color = species)) +
+  geom_ribbon(aes(ymin = lwr, ymax = upr, fill = species), alpha = 0.15, color = NA) +
+  geom_line(linewidth = 1) +
+  facet_wrap(~ species) +
+  labs(x = "Leaf Area Index (LAI)",
+       y = "Marginal effect of LAI on mean proportion (GAM beta)",
+       color = "Species", fill = "Species") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        legend.position = "none")
+
+```
+
+
+
+NOw do a Loess model
+
+```{r, eval=FALSE}
+model_loess <- loess(Promedio_Pelotons ~ LAI + species, data = Pelotons_Mixed_drop)
+summary(model_loess)
+
+ggplot() +
+  geom_point(data = Pelotons_Mixed_drop, aes(x = LAI, y = Promedio_Pelotons, color = species), alpha = 0.5) +
+  geom_smooth(data = Pelotons_Mixed_drop, aes(x = LAI, y = Promedio_Pelotons, color = species), method = "loess", se = TRUE) +
+  labs(
+    title = "Loess Regression: Predicted vs. Observed",
+    x = "LAI",
+    y = "Average Pelotons",
+    color = "Species"
+  ) +
+  theme_minimal()+
+  facet_wrap(~species)
+```
+
+
+
+```{r eval=FALSE}
+
+library(betareg)
+library(ggplot2)
+library(dplyr)
+
+# Fit beta regression model
+model <- betareg(Promedio_Pelotons ~ LAI+ species , data = Pelotons_Mixed_drop)
+
+# Create prediction data
+
+pred_df <- Pelotons_Mixed_drop %>%
+  group_by(species) %>%
+  do({
+    newdata <- data.frame(
+      LAI = seq(min(.$LAI), max(.$LAI), length.out = 100),
+      species = factor(unique(.$species), levels = levels(Pelotons_Mixed_drop$species))
+      
+    )
+    
+    # Model matrix
+    X <- model.matrix(~ LAI + species, data = newdata)
+    
+    # Predicted values
+    preds <- predict(model, newdata = newdata, type = "response")
+    
+    # Standard errors
+    vcov_mat <- vcov(model)
+    se <- sqrt(diag(X %*% vcov_mat %*% t(X)))
+    
+    
+    newdata$predicted <- preds
+    newdata$conf.low <- preds - 1.96 * se
+    newdata$conf.high <- preds + 1.96 * se
+    newdata
+  })
+
+
+dim(X)
+dim(vcov_mat)
+
+
+# Plot
+ggplot() +
+  geom_point(data = Pelotons_Mixed_drop, aes(x = Densitometer_percent, y = Promedio_Pelotons, color = species), alpha = 0.5) +
+  geom_line(data = pred_df, aes(x = Densitometer_percent, y = predicted, color = species), size = 1) +
+  geom_ribbon(data = pred_df, aes(x = Densitometer_percent, ymin = conf.low, ymax = conf.high, fill = species), alpha = 0.2) +
+  labs(x = "Densitometer Percent (LAI)", y = "Average Pelotons", color = "Species", fill = "Species") +
+  theme_minimal()
+
+```
+
+
+
+
+
+
+
+
+
+
+
+

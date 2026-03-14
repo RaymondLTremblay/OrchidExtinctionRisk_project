@@ -1,0 +1,448 @@
+# =============================================================================
+# 06_figures.R  —  ALL MANUSCRIPT FIGURES
+# =============================================================================
+# Produces the six figures described in the manuscript:
+#
+#   Fig 1  MCCV ROC AUC histogram (500 folds)
+#   Fig 2  Permutation null distribution for mean ROC AUC
+#   Fig 3  BIC-weighted variable inclusion probabilities (bar chart)
+#   Fig 4  Marginal odds ratios — forest plot (log scale)
+#   Fig 5  CV distributions by conservation status — violin + jitter
+#   Fig 6  Threshold-rule recall distributions — boxplots (3 rules)
+#
+# INPUTS (all from cache/ or output/tables/):
+#   cache/mccv_fold_metrics.rds        — data.frame: fold_id, roc_auc, pr_auc,
+#                                         recall_youden, recall_f1, recall_cost
+#                                         (written by 05b_mccv_evaluation.R)
+#   cache/permutation_null_aucs.rds    — numeric vector of B=1000 permuted AUCs
+#                                         (written by 05b_mccv_evaluation.R)
+#   cache/bic_variable_inclusion_full.csv
+#   output/tables/marginal_OR.csv
+#   cache/train.rds
+#
+# OUTPUTS:
+#   output/figures/fig1_mccv_roc_auc.png/.svg
+#   output/figures/fig2_permutation_null.png/.svg
+#   output/figures/fig3_variable_inclusion.png/.svg
+#   output/figures/fig4_marginal_OR.png/.svg
+#   output/figures/fig5_CV_distributions.png/.svg
+#   output/figures/fig6_threshold_recall.png/.svg
+# =============================================================================
+
+source("R/00_config.R")
+
+ensure_dirs()
+FIG_DIR <- "output/figures"
+dir.create(FIG_DIR, recursive = TRUE, showWarnings = FALSE)
+
+# Shared ggplot2 theme --------------------------------------------------------
+theme_orchid <- function(base_size = 12) {
+  ggplot2::theme_minimal(base_size = base_size) %+replace%
+    ggplot2::theme(
+      panel.grid.minor  = ggplot2::element_blank(),
+      strip.text        = ggplot2::element_text(size = base_size - 1,
+                                                face = "bold"),
+      plot.title        = ggplot2::element_text(face = "bold",
+                                                size = base_size + 1),
+      plot.subtitle     = ggplot2::element_text(color = "grey40",
+                                                size = base_size - 1),
+      legend.position   = "bottom"
+    )
+}
+
+# Palette ---------------------------------------------------------------------
+COL_NT   <- "#2c7fb8"   # Not Threatened — blue
+COL_T    <- "#d62728"   # Threatened — red
+COL_BAR  <- "#41b6c4"   # neutral bar / histogram fill
+COL_NULL <- "grey70"    # permutation null
+
+# Helper: save PNG + SVG ------------------------------------------------------
+save_fig <- function(p, name, width = 7, height = 5) {
+  ggplot2::ggsave(file.path(FIG_DIR, paste0(name, ".png")),
+                  p, width = width, height = height, dpi = 300)
+  ggplot2::ggsave(file.path(FIG_DIR, paste0(name, ".svg")),
+                  p, width = width, height = height)
+  message(">> Saved: ", name)
+}
+
+# Human-readable trait labels (strip "Cv_un_", replace _ with space) ----------
+trait_labels <- setNames(
+  stringr::str_replace_all(stringr::str_remove(TRAIT_COLS, "^Cv_un_"), "_", " "),
+  TRAIT_COLS
+)
+
+# Capitalise first letter
+trait_labels <- setNames(
+  paste0(toupper(substr(trait_labels, 1, 1)),
+         substr(trait_labels, 2, nchar(trait_labels))),
+  names(trait_labels)
+)
+
+
+# =============================================================================
+# LOAD INPUTS
+# =============================================================================
+section("Loading inputs")
+
+fold_metrics <- cache_read("mccv_fold_results.rds")
+perm_nulls   <- cache_read("mccv_perm_auc.rds")
+incl_full    <- readr::read_csv(cache_path("bic_variable_inclusion_full.csv"),
+                                show_col_types = FALSE)
+marginal_OR  <- readr::read_csv("output/tables/marginal_OR.csv",
+                                show_col_types = FALSE)
+train        <- readRDS(PATH_TRAIN)
+
+stopifnot(
+  "mccv_fold_results.rds not found — run 05b_mccv_evaluation.R first" =
+    !is.null(fold_metrics),
+  "mccv_perm_auc.rds not found — run 05b_mccv_evaluation.R first" =
+    !is.null(perm_nulls)
+)
+
+
+# =============================================================================
+# FIGURE 1 — MCCV performance distributions (ROC AUC + PR AUC)
+# =============================================================================
+# Two-panel histogram. Panel A: ROC AUC. Panel B: PR AUC.
+# Dashed line = mean; red solid line = chance / naive baseline.
+# =============================================================================
+section("Figure 1: MCCV performance histograms")
+
+mean_roc   <- mean(fold_metrics$roc_auc, na.rm = TRUE)
+mean_pr    <- mean(fold_metrics$pr_auc,  na.rm = TRUE)
+naive_base <- mean(train$riesgo == POS_CLASS)   # prevalence = naive PR baseline
+
+panel_labels <- c(roc_auc = "A  ROC AUC", pr_auc = "B  PR AUC")
+
+fig1_data <- fold_metrics |>
+  dplyr::select(fold, roc_auc, pr_auc) |>
+  tidyr::pivot_longer(c(roc_auc, pr_auc),
+                      names_to  = "metric",
+                      values_to = "value") |>
+  dplyr::mutate(metric = factor(metric, levels = c("roc_auc", "pr_auc")))
+
+# Per-panel reference lines
+ref_lines <- tibble::tibble(
+  metric    = factor(c("roc_auc", "pr_auc"), levels = c("roc_auc", "pr_auc")),
+  mean_val  = c(mean_roc,   mean_pr),
+  chance    = c(0.500,      naive_base),
+  mean_lab  = c(sprintf("Mean = %.3f", mean_roc),
+                sprintf("Mean = %.3f", mean_pr)),
+  chance_lab = c("Chance (0.500)",
+                 sprintf("Naive baseline (%.3f)", naive_base))
+)
+
+fig1 <- ggplot2::ggplot(fig1_data,
+         ggplot2::aes(x = value)) +
+  ggplot2::geom_histogram(bins = 30, fill = COL_BAR,
+                          color = "white", linewidth = 0.3) +
+  # Mean — dashed black
+  ggplot2::geom_vline(
+    data = ref_lines,
+    ggplot2::aes(xintercept = mean_val),
+    linetype = "dashed", color = "black", linewidth = 0.9
+  ) +
+  # Chance / naive — solid red
+  ggplot2::geom_vline(
+    data = ref_lines,
+    ggplot2::aes(xintercept = chance),
+    color = COL_T, linewidth = 0.9
+  ) +
+  # Mean label
+  ggplot2::geom_text(
+    data = ref_lines,
+    ggplot2::aes(x = mean_val, y = Inf, label = mean_lab),
+    vjust = 1.4, hjust = -0.07, size = 3.2, color = "black"
+  ) +
+  # Chance label
+  ggplot2::geom_text(
+    data = ref_lines,
+    ggplot2::aes(x = chance, y = Inf, label = chance_lab),
+    vjust = 3.0, hjust = -0.07, size = 3.2, color = COL_T
+  ) +
+  ggplot2::facet_wrap(~ metric, scales = "free",
+                      labeller = ggplot2::as_labeller(panel_labels)) +
+  ggplot2::labs(
+    title    = "MCCV performance distributions (500 folds)",
+    subtitle = "Dashed = mean; red line = chance / naive baseline",
+    x        = "Metric value",
+    y        = "Number of folds"
+  ) +
+  theme_orchid()
+
+save_fig(fig1, "fig1_mccv_performance", width = 9, height = 4.5)
+
+
+# =============================================================================
+# FIGURE 2 — Permutation null distribution
+# =============================================================================
+# Grey histogram of B=1000 permuted mean ROC AUCs.
+# Red vertical line = observed mean ROC AUC.
+# =============================================================================
+section("Figure 2: Permutation null distribution")
+
+obs_auc  <- mean_roc
+perm_p   <- mean(perm_nulls >= obs_auc)
+null_df  <- tibble::tibble(auc = perm_nulls)
+
+fig2 <- ggplot2::ggplot(null_df, ggplot2::aes(x = auc)) +
+  ggplot2::geom_histogram(bins = 40, fill = COL_NULL,
+                          color = "white", linewidth = 0.3) +
+  ggplot2::geom_vline(xintercept = obs_auc,
+                      color = COL_T, linewidth = 1.1) +
+  ggplot2::annotate(
+    "text",
+    x     = obs_auc + 0.002,
+    y     = Inf,
+    label = sprintf("Observed\nAUC = %.3f\np = %.3f", obs_auc, perm_p),
+    vjust = 1.4, hjust = 0, size = 3.4, color = COL_T
+  ) +
+  ggplot2::labs(
+    title    = "Permutation null distribution for mean ROC AUC",
+    subtitle = sprintf(
+      "B = %d permutations, 20 MCCV folds each | Null mean = %.3f, SD = %.3f",
+      length(perm_nulls),
+      mean(perm_nulls),
+      sd(perm_nulls)
+    ),
+    x = "Permuted mean ROC AUC",
+    y = "Count"
+  ) +
+  theme_orchid()
+
+save_fig(fig2, "fig2_permutation_null", width = 7, height = 5)
+
+
+# =============================================================================
+# FIGURE 3 — BIC-weighted variable inclusion probabilities
+# =============================================================================
+# Horizontal bar chart, ordered by wBIC.
+# Dashed reference line at uniform weight (1/K = 1/7 ≈ 0.143).
+# =============================================================================
+section("Figure 3: Variable inclusion probabilities")
+
+incl_plot <- incl_full |>
+  dplyr::mutate(
+    label     = dplyr::recode(variable, !!!trait_labels),
+    label     = forcats::fct_reorder(label, inclusion_wBIC),
+    # Colour: above vs below uniform weight
+    highlight = inclusion_wBIC >= (1 / length(TRAIT_COLS))
+  )
+
+uniform_w <- 1 / length(TRAIT_COLS)
+
+fig3 <- ggplot2::ggplot(incl_plot,
+         ggplot2::aes(x = inclusion_wBIC, y = label, fill = highlight)) +
+  ggplot2::geom_col(width = 0.65, show.legend = FALSE) +
+  ggplot2::geom_vline(xintercept = uniform_w,
+                      linetype = "dashed", color = "grey40", linewidth = 0.7) +
+  ggplot2::geom_text(
+    ggplot2::aes(label = sprintf("%.3f", inclusion_wBIC)),
+    hjust = -0.15, size = 3.3, color = "grey30"
+  ) +
+  ggplot2::annotate(
+    "text",
+    x     = uniform_w + 0.005,
+    y     = 0.55,
+    label = sprintf("Uniform\nw = %.2f", uniform_w),
+    hjust = 0, size = 3, color = "grey40"
+  ) +
+  ggplot2::scale_fill_manual(values = c("FALSE" = "grey75", "TRUE" = COL_BAR)) +
+  ggplot2::scale_x_continuous(
+    expand = ggplot2::expansion(mult = c(0, 0.18))
+  ) +
+  ggplot2::labs(
+    title    = "BIC-weighted variable inclusion probabilities",
+    subtitle = sprintf(
+      "%d candidate models, m = %d imputations | Petal length CV leads (w = 0.516)",
+      2^length(TRAIT_COLS) - 1, M_IMPUTE
+    ),
+    x = expression(paste("Summed BIC weight (", w[BIC], ")")),
+    y = NULL
+  ) +
+  theme_orchid()
+
+save_fig(fig3, "fig3_variable_inclusion", width = 7, height = 4.5)
+
+
+# =============================================================================
+# FIGURE 4 — Marginal odds ratios (forest plot, log scale)
+# =============================================================================
+# One point per trait, error bars = 95% CI from Rubin's pooling.
+# Colour by direction: blue = OR < 1 (protective), red = OR >= 1 (risk-elevating).
+# =============================================================================
+section("Figure 4: Marginal odds ratios")
+
+# Expected columns: trait, OR, OR_lower, OR_upper
+or_plot <- marginal_OR |>
+  dplyr::filter(!is.na(OR)) |>
+  dplyr::mutate(
+    label     = dplyr::recode(trait, !!!trait_labels),
+    label     = forcats::fct_reorder(label, OR),
+    direction = dplyr::if_else(OR < 1,
+                               "Lower CV \u2192 higher risk (OR < 1)",
+                               "Higher CV \u2192 higher risk (OR \u2265 1)")
+  )
+
+fig4 <- ggplot2::ggplot(or_plot,
+         ggplot2::aes(x = OR, xmin = OR_lower, xmax = OR_upper,
+                      y = label, color = direction)) +
+  ggplot2::geom_vline(xintercept = 1,
+                      linetype = "dashed", color = "grey50", linewidth = 0.8) +
+  ggplot2::geom_errorbarh(height = 0.22, linewidth = 0.8) +
+  ggplot2::geom_point(size = 3.5) +
+  ggplot2::scale_x_log10(
+    breaks = c(0.1, 0.25, 0.5, 1, 2, 4),
+    labels = c("0.1", "0.25", "0.5", "1", "2", "4")
+  ) +
+  ggplot2::scale_color_manual(
+    values = c(
+      "Lower CV \u2192 higher risk (OR < 1)"      = COL_NT,
+      "Higher CV \u2192 higher risk (OR \u2265 1)" = COL_T
+    )
+  ) +
+  ggplot2::labs(
+    title    = "Marginal odds ratios per floral CV trait",
+    subtitle = "OR per +1 unit increase in CV; 95% CI pooled across m = 100 imputations (Rubin\u2019s rules)",
+    x        = "Odds ratio (log scale)",
+    y        = NULL,
+    color    = NULL
+  ) +
+  theme_orchid() +
+  ggplot2::theme(legend.position = "bottom")
+
+save_fig(fig4, "fig4_marginal_OR", width = 8, height = 5)
+
+
+# =============================================================================
+# FIGURE 5 — CV distributions by conservation status
+# =============================================================================
+# Violin + jittered points + median crossbar, one panel per trait.
+# Blue = Not Threatened, red = Threatened.
+# Ordered by descending overall median CV (most variable traits first).
+# =============================================================================
+section("Figure 5: CV distributions by conservation status")
+
+obs_long <- train |>
+  tidyr::pivot_longer(
+    cols      = dplyr::all_of(TRAIT_COLS),
+    names_to  = "trait",
+    values_to = "CV"
+  ) |>
+  dplyr::filter(!is.na(CV)) |>
+  dplyr::mutate(
+    trait_label = dplyr::recode(trait, !!!trait_labels),
+    trait_label = forcats::fct_reorder(trait_label, CV,
+                                       .fun = median, .desc = TRUE),
+    status      = forcats::fct_relevel(riesgo, NEG_CLASS, POS_CLASS),
+    status_lab  = dplyr::recode(status,
+                                Not_Threatened = "Not Threatened",
+                                Threatened     = "Threatened")
+  )
+
+status_colors <- c("Not Threatened" = COL_NT, "Threatened" = COL_T)
+
+fig5 <- ggplot2::ggplot(obs_long,
+         ggplot2::aes(x = status_lab, y = CV,
+                      fill = status_lab, color = status_lab)) +
+  ggplot2::geom_violin(alpha = 0.30, trim = TRUE,
+                       color = NA, scale = "width") +
+  ggplot2::geom_jitter(width = 0.15, alpha = 0.35, size = 0.75,
+                       show.legend = FALSE) +
+  ggplot2::stat_summary(fun = median, geom = "crossbar",
+                        width = 0.45, linewidth = 0.75,
+                        color = "black", fill = NA,
+                        show.legend = FALSE) +
+  ggplot2::facet_wrap(~ trait_label, scales = "free_y", ncol = 4) +
+  ggplot2::scale_fill_manual(values  = status_colors) +
+  ggplot2::scale_color_manual(values = status_colors) +
+  ggplot2::labs(
+    title    = "Within-species floral CV by conservation status",
+    subtitle = "Training set (observed values only) | Crossbar = median; each point = one species",
+    x        = NULL,
+    y        = "Coefficient of variation (unbiased)",
+    fill     = NULL,
+    color    = NULL
+  ) +
+  theme_orchid(base_size = 11) +
+  ggplot2::theme(
+    axis.text.x  = ggplot2::element_text(size = 9),
+    strip.text   = ggplot2::element_text(size = 9.5, face = "bold"),
+    legend.position = "bottom"
+  )
+
+save_fig(fig5, "fig5_CV_distributions", width = 12, height = 6)
+
+
+# =============================================================================
+# FIGURE 6 — Threshold-rule recall distributions (500 MCCV folds)
+# =============================================================================
+# Three boxplots side by side: Youden's J, PR max-F1, cost-sensitive 5:1.
+# Annotated with mean recall ± SD per rule.
+# Horizontal dashed reference line at recall = 1.0.
+# =============================================================================
+section("Figure 6: Threshold recall distributions")
+
+# Expected columns in fold_metrics: recall_youden, recall_f1, recall_cost
+recall_long <- fold_metrics |>
+  dplyr::select(fold,
+                "Youden\u2019s J"      = recall_youden,
+                "PR max-F1"            = recall_pr,
+                "Cost-sensitive (5:1)" = recall_cost) |>
+  tidyr::pivot_longer(-fold,
+                      names_to  = "rule",
+                      values_to = "recall") |>
+  dplyr::mutate(
+    rule = factor(rule,
+                  levels = c("Youden\u2019s J",
+                             "PR max-F1",
+                             "Cost-sensitive (5:1)"))
+  )
+
+# Annotation table: mean ± SD per rule
+recall_ann <- recall_long |>
+  dplyr::group_by(rule) |>
+  dplyr::summarise(
+    m  = mean(recall,  na.rm = TRUE),
+    sd = sd(recall,    na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  dplyr::mutate(
+    lab = sprintf("Mean = %.3f\nSD = %.3f", m, sd)
+  )
+
+fig6 <- ggplot2::ggplot(recall_long,
+         ggplot2::aes(x = rule, y = recall, fill = rule)) +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed",
+                      color = "grey60", linewidth = 0.7) +
+  ggplot2::geom_boxplot(alpha = 0.6, outlier.size = 0.8,
+                        outlier.alpha = 0.5, width = 0.5,
+                        show.legend = FALSE) +
+  ggplot2::geom_text(
+    data = recall_ann,
+    ggplot2::aes(x = rule, y = -Inf, label = lab),
+    vjust = -0.3, size = 3.2, color = "grey30",
+    inherit.aes = FALSE
+  ) +
+  ggplot2::scale_fill_manual(
+    values = c(
+      "Youden\u2019s J"      = "grey75",
+      "PR max-F1"            = COL_BAR,
+      "Cost-sensitive (5:1)" = COL_NT
+    )
+  ) +
+  ggplot2::scale_y_continuous(limits = c(NA, 1.05),
+                              breaks = seq(0, 1, 0.2)) +
+  ggplot2::labs(
+    title    = "Recall distributions by threshold decision rule (500 MCCV folds)",
+    subtitle = "Cost-sensitive rule (5:1 FN:FP penalty) recommended for conservation triage",
+    x        = NULL,
+    y        = "Recall (sensitivity for Threatened class)"
+  ) +
+  theme_orchid()
+
+save_fig(fig6, "fig6_threshold_recall", width = 7, height = 5.5)
+
+
+message("\n>> 06_figures.R complete.")
+message(">> All figures saved to: ", FIG_DIR)
