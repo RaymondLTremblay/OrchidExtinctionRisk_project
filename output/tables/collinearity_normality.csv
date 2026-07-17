@@ -1,0 +1,8 @@
+trait,n,skewness,shapiro_p
+Cv_un_sepal_w,127,6.5,9.22e-20
+Cv_un_sepal_l,146,2.38,1.69e-13
+Cv_un_petal_w,113,2.28,8.86e-12
+Cv_un_petal_l,135,2.72,1.88e-15
+Cv_un_labellum_l,103,1.66,4.65e-10
+Cv_un_labellum_w,78,1.54,4.57e-9
+Cv_un_column_l,91,1.5,5.46e-8

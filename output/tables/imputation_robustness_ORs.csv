@@ -1,0 +1,4 @@
+trait,A_primary_OR,A_p,B_outcomeIncl_OR,B_p,C_completecase_OR,C_p,C_n
+Cv_un_petal_l,0.597,0.058,0.565,0.0414,0.635,0.0894,135
+Cv_un_sepal_w,0.326,0.126,0.281,0.0876,0.32,0.131,127
+Cv_un_labellum_l,0.633,0.122,0.639,0.181,0.708,0.295,103

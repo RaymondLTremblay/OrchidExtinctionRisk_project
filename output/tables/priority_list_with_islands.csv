@@ -1,0 +1,139 @@
+priority_tier,p_threatened,p_threatened_sd,species_full,genero,especie,data_quality,pct_observed,n_traits_observed,n_traits_total,Cv_un_sepal_w,Cv_un_sepal_l,Cv_un_petal_w,Cv_un_petal_l,Cv_un_labellum_l,Cv_un_labellum_w,Cv_un_column_l,island
+High,0.5757,0.0105,Platystele ovalifolia,Platystele,ovalifolia,Good (>= 80%),85.7,6,7,0.060956439,0.101021635,0.042708333,0.111041667,0.080840774,0.048532197,,Cuba
+High,0.5753,0.0116,Stelis cubensis,Stelis,cubensis,Poor (< 50%),42.9,3,7,0.090500992,0.113669872,,0.040335648,,,,Cuba
+High,0.5744,0.0107,Stelis pusilla,Stelis,pusilla,Moderate (50-79%),71.4,5,7,0.144220305,0.14208734,0.056944444,0.048532197,0.060503472,,,"Cuba, Hispaniola"
+High,0.5742,0.0103,Stelis domingensis,Stelis,domingensis,Moderate (50-79%),71.4,5,7,0.113888889,0.121006944,0.0743125,0.040335648,,,0.067347756,Hispaniola
+High,0.5734,0.01,Basiphyllaea volubilis,Basiphyllaea,volubilis,Good (>= 80%),85.7,6,7,0.037013889,0.217561275,0.326593137,0.162120833,0.111041667,0.48532197,,Cuba
+High,0.5726,0.0106,Homalopetalum leochilus,Homalopetalum,leochilus,Good (>= 80%),85.7,6,7,,0.123854167,0.024266098,0.104913949,0.116798007,0.048504464,0.032600694,"Cuba, Hispaniola"
+High,0.5631,0.014,Malaxis apiculata,Malaxis,apiculata,Moderate (50-79%),57.1,4,7,0.065201389,0.258123173,,,0.210789352,0.210789352,,"Cuba, Hispaniola"
+High,0.5626,0.0111,Pleurothallis grisebachia,Pleurothallis,grisebachia,Good (>= 80%),85.7,6,7,0.115945216,0.303469777,0.048532197,,0.164089912,0.062221624,0.12202381,"Cuba, Hispaniola"
+High,0.562,0.0111,Malaxis domingensis,Malaxis,domingensis,Moderate (50-79%),71.4,5,7,0.123854167,0.242660985,,,0.242660985,0.161681548,0.065201389,Hispaniola
+High,0.561,0.009,Pleurothallis lichenicola,Pleurothallis,lichenicola,Poor (< 50%),42.9,3,7,0.104913949,0.284722222,,0.223094846,,,,"Cuba, Hispaniola"
+High,0.5579,0.0083,Trichosalpinx dura,Trichosalpinx,dura,Good (>= 80%),100,7,7,0.213541667,1.302604167,0.092534722,0.161681548,0.244316789,0.118025056,0.123854167,"Cuba, Jamaica, Puerto Rico, Lesser Antilles"
+High,0.5568,0.0208,Stelis glacensis,Stelis,glacensis,Poor (< 50%),14.3,1,7,,0.097064394,,,,,,Hispaniola
+High,0.5564,0.0081,Pleurothallis microphylla,Pleurothallis,microphylla,Good (>= 80%),100,7,7,0.230150463,0.609564394,0.061927083,0.161681548,0.259059759,0.080840774,0.161681548,"Cuba, Hispaniola"
+High,0.5552,0.0104,Pleurothallis obliquipetala,Pleurothallis,obliquipetala,Moderate (50-79%),71.4,5,7,,0.427083333,0.092534722,0.220049603,0.284722222,0.185069444,,"Cuba, Hispaniola"
+High,0.5539,0.0093,Dendrophylax varius,Dendrophylax,varius,Moderate (50-79%),57.1,4,7,0.213541667,0.201678241,0.129345238,0.201678241,,,,"Cuba, Hispaniola"
+High,0.5533,0.0071,Goodyera hispaniolae,Goodyera,hispaniolae,Moderate (50-79%),71.4,5,7,0.121006944,,0.092534722,0.322718603,0.269333664,0.259059759,,Hispaniola
+High,0.5528,0.0091,Cryptarrhe luta,Cryptarrhe,luta,Moderate (50-79%),71.4,5,7,0.146315586,0.323363095,0.123854167,0.284722222,,,0.180644707,Cuba
+High,0.5523,0.0075,Pleurothallis brighamii,Pleurothallis,brighamii,Moderate (50-79%),71.4,5,7,0.242660985,0.655652006,0.185069444,0.201678241,0.284722222,,,"Cuba, Hispaniola"
+High,0.5519,0.0216,Stelis jenssenii,Stelis,jenssenii,Poor (< 50%),14.3,1,7,,0.184022672,,,,,,Hispaniola
+High,0.5513,0.0092,Plantanthera replicata,Plantanthera,replicata,Poor (< 50%),42.9,3,7,,0.284174679,,0.306495098,0.201678241,,,"Cuba, Hispaniola, Puerto Rico"
+High,0.5511,0.0217,Stelis ekmanii,Stelis,ekmanii,Poor (< 50%),14.3,1,7,,0.206423611,,,,,,Hispaniola
+High,0.5509,0.0076,Trichosalpinx memor,Trichosalpinx,memor,Good (>= 80%),100,7,7,0.259059759,0.609221814,0.118025056,0.214728009,0.25625,0.129650298,0.247708333,"Cuba, Lesser Antilles"
+Medium,0.5498,0.0076,Pleurothallis lanceola,Pleurothallis,lanceola,Good (>= 80%),85.7,6,7,0.284174679,0.569444444,0.104427083,0.201678241,0.263368056,0.10083912,,"Cuba, Hispaniola"
+Medium,0.5494,0.0078,Malaxis umbelliflora,Malaxis,umbelliflora,Moderate (50-79%),57.1,4,7,0.288440609,0.185069444,,0.231890432,0.18404312,,,"Cuba, Hispaniola"
+Medium,0.5486,0.0061,Corallorhiza ekmanii,Corallorhiza,ekmanii,Good (>= 80%),85.7,6,7,0.099083333,0.408241422,0.09897192,0.384375,0.363020833,,0.317127472,Hispaniola
+Medium,0.5485,0.0119,Pleurothallis odontotepala,Pleurothallis,odontotepala,Good (>= 80%),85.7,6,7,0.145596591,0.446189693,0.080671296,,0.268635417,0.14208734,0.201678241,"Cuba, Hispaniola"
+Medium,0.5463,0.0057,Scaphylottis reflexa,Scaphylottis,reflexa,Good (>= 80%),100,7,7,0.147218137,0.351041667,0.105347222,0.334001068,0.458416083,0.398840726,0.282910354,"Cuba, Hispaniola"
+Medium,0.5444,0.0115,Pleurothallis laxa,Pleurothallis,laxa,Moderate (50-79%),57.1,4,7,,0.730863575,,0.336738782,0.185069444,0.10083912,,"Cuba, Hispaniola"
+Medium,0.5442,0.0061,Camaridium grisebachianum,Camaridium,grisebachianum,Good (>= 80%),85.7,6,7,0.201678241,0.444166667,0.166303662,0.368045343,0.284722222,0.161681548,,Cuba
+Medium,0.544,0.0064,Pleurothallis discoidea,Pleurothallis,discoidea,Good (>= 80%),100,7,7,0.247708333,0.555208333,0.092534722,0.323363095,0.282302083,0.161681548,0.185069444,"Cuba, Hispaniola"
+Medium,0.5436,0.0096,Basiphyllaea wrightii,Basiphyllaea,wrightii,Good (>= 80%),100,7,7,0.488633578,0.161681548,0.336738782,0.123854167,0.121554487,0.056944444,1.524845679,Cuba
+Medium,0.5436,0.0204,Malaxis leordii,Malaxis,leordii,Poor (< 50%),28.6,2,7,,,,,0.237510629,0.163296569,,Hispaniola
+Medium,0.5434,0.0053,Malaxis labrosa,Malaxis,labrosa,Moderate (50-79%),71.4,5,7,0.161342593,0.419238946,,0.368045343,0.444166667,0.25625,,"Cuba, Hispaniola"
+Medium,0.542,0.0082,Bulbophyllum jamaicense,Bulbophyllum,jamaicense,Moderate (50-79%),57.1,4,7,0.247708333,0.446189693,0.081648284,0.323363095,,,,Jamaica
+Medium,0.5417,0.0099,Habberia amalfita,Habberia,amalfita,Moderate (50-79%),57.1,4,7,,0.363020833,,0.326006944,0.446189693,,0.201678241,Cuba
+Medium,0.5417,0.0119,Tolumnia quadriloba,Tolumnia,quadriloba,Poor (< 50%),28.6,2,7,,,0.161681548,0.326006944,,,,"Cuba, Hispaniola"
+Medium,0.5416,0.0079,Tetramicra parviflora,Tetramicra,parviflora,Moderate (50-79%),71.4,5,7,0.182869318,0.410224781,0.0743125,0.403356481,,,0.408241422,"Cuba, Hispaniola, Puerto Rico"
+Medium,0.5408,0.0143,Goodyera corniculata,Goodyera,corniculata,Poor (< 50%),28.6,2,7,,0.326006944,,0.326006944,,,,"Cuba, Hispaniola"
+Medium,0.5385,0.0049,Dichaea hystrici,Dichaea,hystrici,Good (>= 80%),85.7,6,7,0.201678241,0.45250496,0.166303662,0.410224781,0.410224781,0.583990036,,"Cuba, Hispaniola"
+Medium,0.5382,0.0061,Malaxis hispaniolae,Malaxis,hispaniolae,Good (>= 80%),100,7,7,0.304782197,0.341009615,0.074027778,0.351041667,0.277604167,0.185069444,0.403356481,Hispaniola
+Medium,0.5379,0.0049,Liparis cardiophylla,Liparis,cardiophylla,Good (>= 80%),100,7,7,0.121844363,0.3715625,0.051860119,0.518119518,0.3715625,0.323363095,0.201678241,"Cuba, Hispaniola"
+Medium,0.5372,0.006,Pleurothallis imraei,Pleurothallis,imraei,Good (>= 80%),100,7,7,0.327826003,1.036239035,0.231336806,0.323363095,0.326006944,0.168369391,0.185069444,Lesser Antilles
+Medium,0.5372,0.0083,Ponthieva pauciflora,Ponthieva,pauciflora,Moderate (50-79%),71.4,5,7,0.203112888,0.45250496,0.277604167,0.410224781,,,0.242660985,"Cuba, Hispaniola, Jamaica"
+Medium,0.5368,0.0085,Eurystyles assocomos,Eurystyles,assocomos,Moderate (50-79%),71.4,5,7,,0.408241422,,0.3715625,0.485044643,0.161681548,0.284174679,"Jamaica, Hispaniola"
+Medium,0.5365,0.0258,Pleurothallis bipapularis,Pleurothallis,bipapularis,Poor (< 50%),14.3,1,7,,0.3715625,,,,,,"Cuba, Hispaniola"
+Medium,0.5359,0.0127,Sudamerlycaste barringtoniae,Sudamerlycaste,barringtoniae,Moderate (50-79%),57.1,4,7,,,0.159398522,0.356271862,0.361289414,,1.210069444,Jamaica
+Medium,0.5349,0.0097,pelexia quisqueya,pelexia,quisqueya,Moderate (50-79%),57.1,4,7,0.242660985,0.415855885,0.164089912,0.403356481,,,,Hispaniola
+Medium,0.531,0.0282,Pleurothallis testifolia,Pleurothallis,testifolia,Poor (< 50%),28.6,2,7,0.201678241,0.48532197,,,,,,"Cuba, Hispaniola"
+Medium,0.5303,0.0185,Dendrophylax barretiae,Dendrophylax,barretiae,Poor (< 50%),42.9,3,7,,,,0.410224781,0.495416667,0.247708333,,"Cuba, Hispaniola, Jamaica"
+Medium,0.5292,0.0088,Pseudocentrum minus,Pseudocentrum,minus,Moderate (50-79%),71.4,5,7,,0.48532197,0.056944444,0.284722222,1.167980072,,0.161681548,"Cuba, Hispaniola"
+Medium,0.5286,0.0166,Vanilla bakeri,Vanilla,bakeri,Poor (< 50%),42.9,3,7,0.494859601,,0.614157864,,0.209619473,,,"Cuba, Hispaniola"
+Medium,0.5285,0.0079,Schiedeella fauci-sanguinea,Schiedeella,fauci-sanguinea,Moderate (50-79%),71.4,5,7,0.259300595,0.583990036,0.103623904,0.495416667,,,0.408241422,"Cuba, Hispaniola"
+Medium,0.5275,0.0029,Liparis saundersia,Liparis,saundersia,Good (>= 80%),85.7,6,7,0.161681548,0.403356481,,0.524569746,0.673477564,0.583990036,0.284722222,Cuba
+Medium,0.5263,0.0299,Atopoglossum ekmanii,Atopoglossum,ekmanii,Poor (< 50%),14.3,1,7,,0.48532197,,,,,,Cuba
+Medium,0.5256,0.0036,Habberia britto,Habberia,britto,Moderate (50-79%),57.1,4,7,0.323363095,0.403356481,,0.403356481,0.607772436,,,Cuba
+Medium,0.5241,0.0413,Schiedeella wercklei,Schiedeella,wercklei,Poor (< 50%),14.3,1,7,,,,,,,0.242660985,"Cuba, Hispaniola"
+Medium,0.5238,0.0122,Maxillariella alba,Maxillariella,alba,Moderate (50-79%),57.1,4,7,0.569444444,0.219564637,0.48532197,0.195453431,,,,"Cuba, Hispaniola"
+Medium,0.5235,0.0041,Scaphylottis modesta,Scaphylottis,modesta,Good (>= 80%),100,7,7,0.370138889,0.550124008,0.170833333,0.427083333,0.489889706,0.336738782,0.089237939,"Cuba, Hispaniola"
+Medium,0.5226,0.0291,Ponthieva diptera,Ponthieva,diptera,Poor (< 50%),28.6,2,7,,0.495416667,,,,,0.363020833,"Cuba, Hispaniola"
+Medium,0.522,0.004,Tolumnia hawkesia,Tolumnia,hawkesia,Moderate (50-79%),71.4,5,7,0.097064394,0.485044643,0.21853945,0.564604167,0.989719203,,,Cuba
+Medium,0.5217,0.0297,Ornithidium adendrobium,Ornithidium,adendrobium,Poor (< 50%),14.3,1,7,,0.564604167,,,,,,"Cuba, Hispaniola"
+Medium,0.5213,0.0088,Habberia bicornis,Habberia,bicornis,Moderate (50-79%),71.4,5,7,,0.564604167,0.161681548,0.48532197,0.697818328,0.056944444,,Cuba
+Medium,0.5211,0.0031,Octomeria ventii,Octomeria,ventii,Moderate (50-79%),71.4,5,7,0.227777778,0.743125,0.194128788,0.64672619,0.403356481,,,Hispaniola
+Medium,0.5208,0.0051,Brachionidium parvum,Brachionidium,parvum,Good (>= 80%),85.7,6,7,0.242660985,0.731577932,0.213541667,0.731577932,0.123854167,0.14208734,,"Cuba, Hispaniola"
+Medium,0.5206,0.0339,Dendrophylax gracilis,Dendrophylax,gracilis,Poor (< 50%),14.3,1,7,,0.494859601,,,,,,Cuba
+Medium,0.5199,0.0278,Pleurothallis rubroviridis,Pleurothallis,rubroviridis,Poor (< 50%),28.6,2,7,,0.673477564,,,,,0.163003472,"Cuba, Hispaniola"
+Medium,0.5199,0.0105,Tetramicra simplex,Tetramicra,simplex,Moderate (50-79%),57.1,4,7,0.242660985,0.652013889,,0.564604167,,,0.444166667,"Cuba, Hispaniola"
+Medium,0.5176,0.0463,Eurystyles domingensis,Eurystyles,domingensis,Poor (< 50%),14.3,1,7,,,,,,,0.284174679,Hispaniola
+Medium,0.5175,0.0028,Fuertesiella pterichoides,Fuertesiella,pterichoides,Good (>= 80%),85.7,6,7,0.161681548,0.806712963,0.113888889,0.727982955,0.524569746,,0.247708333,"Cuba, Hispaniola"
+Medium,0.5165,0.0316,Elleanthus longibracteatus,Elleanthus,longibracteatus,Poor (< 50%),28.6,2,7,,0.652013889,0.247708333,,,,,"Cuba, Hispaniola"
+Medium,0.5156,0.0017,Scaphylottis punctulata,Scaphylottis,punctulata,Good (>= 80%),100,7,7,0.284174679,0.686180556,0.161681548,0.568349359,0.686180556,0.201678241,0.537270833,"Cuba, Hispaniola"
+Medium,0.515,0.0117,Malaxis dodii,Malaxis,dodii,Poor (< 50%),42.9,3,7,0.323363095,0.726041667,,0.526736111,,,,Hispaniola
+Medium,0.5136,0.0176,Pleurothallis erosa,Pleurothallis,erosa,Poor (< 50%),28.6,2,7,,1.414551768,,0.48532197,,,,"Cuba, Hispaniola"
+Medium,0.5103,0.0187,Triphora hassleria,Triphora,hassleria,Poor (< 50%),28.6,2,7,,,,0.622216236,,,0.494859601,"Cuba, Hispaniola"
+Medium,0.5074,0.0106,Brachionidium sherringii,Brachionidium,sherringii,Moderate (50-79%),57.1,4,7,0.403356481,0.652013889,0.284722222,0.568349359,,,,Lesser Antilles
+Medium,0.5067,0.0044,Encyclia angustifolia,Encyclia,angustifolia,Good (>= 80%),85.7,6,7,0.213541667,0.892379386,0.123854167,0.920601852,0.277604167,,0.494859601,"Cuba, Hispaniola, Puerto Rico"
+Medium,0.5063,0.0106,Cyclopogon laxiflorus,Cyclopogon,laxiflorus,Moderate (50-79%),57.1,4,7,,0.64672619,,0.692905891,0.645779454,,0.48532197,"Cuba, Hispaniola"
+Medium,0.5057,0.0041,Tolumnia lucaya,Tolumnia,lucaya,Good (>= 80%),85.7,6,7,0.336738782,0.816482843,0.647743056,0.816482843,0.242660985,0.201678241,,Bahamas
+Medium,0.5055,0.0074,Tolumnia haitiensis,Tolumnia,haitiensis,Good (>= 80%),100,7,7,0.166303662,0.3715625,0.396577381,0.550124008,1.530929487,1.808102801,0.123854167,Hispaniola
+Medium,0.5049,0.0054,Tolumnia guibertia,Tolumnia,guibertia,Good (>= 80%),100,7,7,0.201678241,0.363020833,0.403356481,0.607772436,1.28125,1.990759409,0.161681548,Cuba
+Medium,0.5019,0.011,Bletia antilla,Bletia,antilla,Good (>= 80%),100,7,7,0.925347222,0.306495098,1.539747807,0.266558908,0.247708333,0.146315586,0.198166667,"Cuba, Hispaniola"
+Medium,0.5007,0.011,Tetramicra tenera,Tetramicra,tenera,Moderate (50-79%),71.4,5,7,0.242660985,0.652013889,0.176746795,0.796992608,,,0.446189693,"Cuba, Hispaniola"
+Low,0.4994,0.0509,Maxillariella prolifera,Maxillariella,prolifera,Poor (< 50%),14.3,1,7,,,,,,,0.48532197,"Cuba, Hispaniola"
+Low,0.4989,0.0112,Dilomilis cubincola,Dilomilis,cubincola,Poor (< 50%),42.9,3,7,0.201678241,1.15085328,,0.852524038,,,,Cuba
+Low,0.4966,0.0488,Pleurothallis prostrata,Pleurothallis,prostrata,Poor (< 50%),14.3,1,7,,0.835002671,,,,,,Cuba
+Low,0.4964,0.0035,Triphora genetianoides,Triphora,genetianoides,Good (>= 80%),100,7,7,0.213541667,0.888333333,0.185069444,0.888333333,0.808407738,0.336738782,0.569444444,"Cuba, Hispaniola"
+Low,0.4937,0.0127,Psychilis cogniauxii,Psychilis,cogniauxii,Moderate (50-79%),71.4,5,7,0.336738782,0.766237745,0.370138889,0.769397096,,,0.403356481,Hispaniola
+Low,0.4937,0.0116,Tolumnia calochila,Tolumnia,calochila,Moderate (50-79%),57.1,4,7,0.162176239,0.806712963,,0.970089286,,,0.568349359,"Cuba, Hispaniola"
+Low,0.4933,0.0058,Tetramicra ekmanii,Tetramicra,ekmanii,Good (>= 80%),100,7,7,0.247708333,0.686180556,0.185069444,0.727982955,1.291717729,1.632965686,0.568349359,Hispaniola
+Low,0.4926,0.0515,Cranichis ricartii,Cranichis,ricartii,Poor (< 50%),14.3,1,7,,,,,,,0.569444444,Hispaniola
+Low,0.4922,0.0099,Pteroglossaspis ecristata,Pteroglossaspis,ecristata,Good (>= 80%),85.7,6,7,,0.806712963,0.645779454,0.905009921,0.427083333,0.806712963,0.427083333,"Cuba, Hispaniola"
+Low,0.4868,0.0113,Macradenia utescens,Macradenia,utescens,Moderate (50-79%),71.4,5,7,,0.989719203,,0.820449561,0.892379386,0.569444444,0.583990036,"Cuba, Hispaniola"
+Low,0.4858,0.0247,Tetramicra bulbosa,Tetramicra,bulbosa,Poor (< 50%),42.9,3,7,,,,,1.15945216,1.613425926,0.605034722,"Cuba, Hispaniola"
+Low,0.4855,0.008,Liparis virdipurpurea,Liparis,virdipurpurea,Good (>= 80%),100,7,7,0.085416667,0.888333333,0.034166667,1.036239035,1.238541667,0.692905891,0.363020833,"Cuba, Hispaniola"
+Low,0.485,0.0049,Basiphyllaea carabiaia,Basiphyllaea,carabiaia,Good (>= 80%),100,7,7,0.247708333,0.123854167,0.227777778,1.079130329,0.651302083,0.48532197,0.403356481,Cuba
+Low,0.4834,0.0123,Tetramicra caliculata,Tetramicra,caliculata,Moderate (50-79%),71.4,5,7,0.51860119,0.920601852,0.341666667,0.743125,,,0.494859601,"Cuba, Hispaniola"
+Low,0.483,0.0075,Tolumnia guttata,Tolumnia,guttata,Good (>= 80%),100,7,7,0.277604167,0.673477564,0.427083333,0.791961051,1.463155864,2.323403347,0.326006944,"Cuba, Hispaniola, Puerto Rico"
+Low,0.4808,0.0045,Dichaea morrisii,Dichaea,morrisii,Good (>= 80%),100,7,7,0.524569746,1.053472222,0.284174679,0.816482843,0.736090686,0.48532197,0.403356481,"Jamaica, Cuba, Hispaniola"
+Low,0.4804,0.0104,Psychilis truncata,Psychilis,truncata,Moderate (50-79%),71.4,5,7,0.3715625,0.903223536,0.284722222,0.920601852,,,0.569444444,Puerto Rico
+Low,0.4788,0.0059,Encyclia isochila,Encyclia,isochila,Good (>= 80%),100,7,7,0.284722222,1.215544872,0.3715625,0.989719203,1.053472222,0.568349359,0.569444444,"Cuba, Hispaniola"
+Low,0.4762,0.0623,Triphora miserrima,Triphora,miserrima,Poor (< 50%),14.3,1,7,,,,,,,0.707275884,"Cuba, Hispaniola"
+Low,0.4733,0.0054,Basiphyllaea sarcophylla,Basiphyllaea,sarcophylla,Good (>= 80%),100,7,7,0.51860119,0.990833333,0.247708333,0.892379386,0.854166667,0.619270833,0.444166667,Cuba
+Low,0.471,0.0081,Habberia distans,Habberia,distans,Moderate (50-79%),71.4,5,7,0.495416667,0.793154762,,0.743125,1.452083333,0.121006944,,Cuba
+Low,0.4706,0.0142,Psychilis buchii,Psychilis,buchii,Moderate (50-79%),57.1,4,7,0.427083333,1.167980072,0.284722222,0.970089286,,,,Hispaniola
+Low,0.4668,0.0069,Dilomilis elata,Dilomilis,elata,Good (>= 80%),100,7,7,0.328179825,1.452083333,0.177513355,1.215544872,0.797338912,0.504537429,0.097064394,"Cuba, Hispaniola, Puerto Rico"
+Low,0.4648,0.0134,Basiphyllaea hamiltonia,Basiphyllaea,hamiltonia,Moderate (50-79%),71.4,5,7,,,0.161681548,1.250827626,0.835002671,0.537270833,0.410224781,Cuba
+Low,0.4646,0.0071,Prosthechea spondiada,Prosthechea,spondiada,Good (>= 80%),85.7,6,7,0.374442829,,0.427083333,1.136698718,0.970089286,0.905009921,0.45250496,"Cuba, Hispaniola"
+Low,0.461,0.0101,Xylobium palmifolium,Xylobium,palmifolium,Moderate (50-79%),57.1,4,7,0.427083333,1.329469086,,1.14627555,,0.336738782,,"Cuba, Hispaniola"
+Low,0.4582,0.0105,Dilomilis polybulbon,Dilomilis,polybulbon,Good (>= 80%),100,7,7,0.201678241,1.472181373,0.123854167,1.304027778,1.300274621,0.920601852,0.524569746,"Cuba, Jamaica, Hispaniola"
+Low,0.445,0.0096,Dilomilis oligophylla,Dilomilis,oligophylla,Good (>= 80%),100,7,7,0.495416667,1.784758772,0.376471504,1.452083333,0.568349359,0.419414203,0.562739345,Cuba
+Low,0.4428,0.0133,Stenorrhynchos speciosum,Stenorrhynchos,speciosum,Good (>= 80%),100,7,7,0.336738782,1.210069444,0.284722222,1.210069444,1.828693182,0.410224781,0.48532197,"Cuba, Hispaniola, Puerto Rico"
+Low,0.4416,0.0332,Encyclia howardii,Encyclia,howardii,Moderate (50-79%),57.1,4,7,,0.927604167,,,1.632965686,1.461727151,0.645779454,Cuba
+Low,0.44,0.0098,Neocogniauxia monophylla,Neocogniauxia,monophylla,Good (>= 80%),85.7,6,7,0.610119048,2.605208333,0.743125,1.373555108,0.652013889,,0.686180556,Hispaniola
+Low,0.435,0.0117,Dilomilis monta,Dilomilis,monta,Good (>= 80%),100,7,7,0.373329741,1.556481481,0.277866987,1.640899123,0.847005471,0.845970118,0.537270833,"Cuba, Hispaniola"
+Low,0.4329,0.0689,Psychilis bifida,Psychilis,bifida,Poor (< 50%),14.3,1,7,,,,,,,1.074541667,Hispaniola
+Low,0.4282,0.0121,Heterotaxis valenzuela,Heterotaxis,valenzuela,Moderate (50-79%),71.4,5,7,0.555208333,1.527191092,,1.402541667,1.238541667,0.569444444,,"Cuba, Hispaniola"
+Low,0.4277,0.0135,Encyclia acutifolia,Encyclia,acutifolia,Good (>= 80%),85.7,6,7,0.368045343,1.6542546,0.495416667,1.58482545,1.329469086,,0.806712963,"Cuba, Hispaniola"
+Low,0.4274,0.0167,Psychilis olivacea,Psychilis,olivacea,Moderate (50-79%),71.4,5,7,0.640625,1.420873397,0.583990036,1.346001344,,,0.568349359,Hispaniola
+Low,0.4258,0.0129,Psychilis kraenzlinii,Psychilis,kraenzlinii,Good (>= 80%),85.7,6,7,0.495416667,1.708333333,0.427083333,1.48625,1.291558908,,1.063825758,Hispaniola
+Low,0.4255,0.0186,trichopilia subulata,trichopilia,subulata,Good (>= 80%),85.7,6,7,,1.621762387,0.242660985,1.472181373,1.632965686,1.665625,0.793154762,"Cuba, Hispaniola"
+Low,0.4242,0.0201,Homalopetalum vomeriforme,Homalopetalum,vomeriforme,Poor (< 50%),42.9,3,7,,1.632965686,,1.48625,1.48625,,,"Jamaica, Cuba, Hispaniola"
+Low,0.4133,0.0499,Tolumnia lemonia,Tolumnia,lemonia,Poor (< 50%),28.6,2,7,,,0.363020833,,1.715696839,,,Lesser Antilles
+Low,0.4086,0.0186,Tolumnia acue,Tolumnia,acue,Good (>= 80%),100,7,7,0.555208333,1.136698718,0.726041667,1.28125,2.499365942,2.808274371,0.213541667,"Cuba, Hispaniola"
+Low,0.4073,0.0117,Vanilla phaeantha,Vanilla,phaeantha,Good (>= 80%),100,7,7,2.222415123,0.726041667,1.627604167,0.645779454,0.727982955,0.326006944,0.532118056,"Cuba, Hispaniola, Puerto Rico"
+Low,0.4046,0.0242,Encyclia bipapularis,Encyclia,bipapularis,Moderate (50-79%),57.1,4,7,0.518119518,1.776666667,0.3715625,1.714009757,,,,"Cuba, Hispaniola"
+Low,0.4015,0.0176,Encyclia moebusii,Encyclia,moebusii,Good (>= 80%),85.7,6,7,0.485044643,1.776666667,0.326006944,1.705048077,1.781359311,,0.967890019,Cuba
+Low,0.3984,0.0589,Quisqueya holdridgei,Quisqueya,holdridgei,Poor (< 50%),42.9,3,7,0.304782197,2.263541667,0.170833333,,,,,Hispaniola
+Low,0.3971,0.0174,Dendrophylax fulis,Dendrophylax,fulis,Good (>= 80%),100,7,7,0.609564394,1.616188642,0.569444444,1.663036616,1.708333333,1.979438406,0.204000443,Cuba
+Low,0.3764,0.0215,Encyclia altissima,Encyclia,altissima,Moderate (50-79%),71.4,5,7,0.605034722,1.858829365,0.495416667,1.810019841,2.258416667,,,"Cuba, Hispaniola"
+Low,0.3743,0.0249,Dendrophylax lindenii,Dendrophylax,lindenii,Moderate (50-79%),71.4,5,7,0.48532197,1.872214147,0.368045343,2.179868197,,,0.247708333,Cuba
+Low,0.3723,0.0209,Encyclia brevifolia,Encyclia,brevifolia,Good (>= 80%),85.7,6,7,0.740277778,1.776666667,0.495416667,1.806447072,2.02373683,,1.049139493,Cuba
+Low,0.3656,0.0242,trichopilia laxa,trichopilia,laxa,Good (>= 80%),85.7,6,7,0.161681548,2.805083333,0.5125,2.744219771,1.784758772,0.64672619,,"Cuba, Hispaniola"
+Low,0.3559,0.0229,Bletia florida,Bletia,florida,Good (>= 80%),100,7,7,0.677743988,2.342258987,0.968055556,2.178125,1.955208333,1.585637359,1.48625,"Cuba, Hispaniola"
+Low,0.3493,0.0279,Dendrophylax sallei,Dendrophylax,sallei,Moderate (50-79%),71.4,5,7,0.531912879,2.267424242,0.444034579,2.477083333,,,0.247708333,Hispaniola
+Low,0.3417,0.0224,Laelia lyonsii,Laelia,lyonsii,Moderate (50-79%),71.4,5,7,0.990833333,2.421481918,0.977267157,2.292551101,1.388020833,,,Cuba
+Low,0.3354,0.0282,Dendrophylax fawcettii,Dendrophylax,fawcettii,Good (>= 80%),85.7,6,7,0.652013889,2.277777778,,2.016782407,3.657386364,2.449448529,0.284174679,Cayman Islands
+Low,0.3282,0.0272,Calopongo tuberosus,Calopongo,tuberosus,Good (>= 80%),100,7,7,0.885164651,2.229375,0.883733974,2.138879505,2.752314815,1.716098485,0.185069444,"Cuba, Hispaniola"
+Low,0.2513,0.0676,Pleurothallis caymanensis,Pleurothallis,caymanensis,Poor (< 50%),14.3,1,7,,,,,4.500192901,,,Cayman Islands

@@ -77,9 +77,17 @@ FLORAL_CV_TRAITS <- c(
   "Cv_un_column_l"    # column length -- reproductive precision structure
 )
 
+# NOTE (2026 revision): we now ALSO carry taxonomy identifier columns through the
+# pipeline so that species can be matched to a phylogeny in 09_phylogeny.R. These
+# are ID columns only -- they are NOT predictors and are NOT used in imputation
+# (02_imputation.R selects riesgo + all_preds only) or in the model formulas.
+# Because mice::complete() preserves row order, species/genus can be re-attached to
+# the imputed training data by row index (see 10_phylo_model_selection.R).
 dat <- raw |>
+  dplyr::mutate(species = paste(genero, especie)) |>   # binomial for OTL matching
   dplyr::select(
     riesgo,                    # outcome: raw IUCN conservation status text
+    genero, especie, species,  # taxonomy IDs (non-predictors; for phylogeny)
     dplyr::all_of(FLORAL_CV_TRAITS)
   )
 

@@ -1,0 +1,10 @@
+priority_tier,species_full,island,p_threatened,p_threatened_sd,data_quality,pct_observed
+High,Trichosalpinx dura,"Cuba, Jamaica, Puerto Rico, Lesser Antilles",0.5579,0.0083,Good (>= 80%),100
+High,Plantanthera replicata,"Cuba, Hispaniola, Puerto Rico",0.5513,0.0092,Poor (< 50%),42.9
+Medium,Tetramicra parviflora,"Cuba, Hispaniola, Puerto Rico",0.5416,0.0079,Moderate (50-79%),71.4
+Medium,Encyclia angustifolia,"Cuba, Hispaniola, Puerto Rico",0.5067,0.0044,Good (>= 80%),85.7
+Low,Tolumnia guttata,"Cuba, Hispaniola, Puerto Rico",0.483,0.0075,Good (>= 80%),100
+Low,Psychilis truncata,Puerto Rico,0.4804,0.0104,Moderate (50-79%),71.4
+Low,Dilomilis elata,"Cuba, Hispaniola, Puerto Rico",0.4668,0.0069,Good (>= 80%),100
+Low,Stenorrhynchos speciosum,"Cuba, Hispaniola, Puerto Rico",0.4428,0.0133,Good (>= 80%),100
+Low,Vanilla phaeantha,"Cuba, Hispaniola, Puerto Rico",0.4073,0.0117,Good (>= 80%),100

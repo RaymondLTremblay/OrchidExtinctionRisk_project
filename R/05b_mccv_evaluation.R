@@ -42,7 +42,7 @@
 #
 # TUNING PARAMETERS (edit here only):
 #   N_MC     : number of MCCV splits (500 recommended; 100 for quick checks)
-#   B_PERM   : number of permutations for null AUC distribution (1000)
+#   B_PERM   : number of permutations for null AUC distribution (10000; R04)
 #   TRAIN_PROP_MC : train proportion per fold (matches main analysis = 0.70)
 #
 # Run time (indicative, single core):
@@ -61,8 +61,10 @@ message("\n===== 05b_mccv_evaluation.R =====")
 # -----------------------------------------------------------------------------
 # TUNING PARAMETERS
 # -----------------------------------------------------------------------------
-N_MC <- 500 # Monte Carlo repetitions  [QUICK CHECK: set to 500 for full run]
-B_PERM <- 1000 # permutation test repetitions [QUICK CHECK: set to 1000 for full run]
+# Full-run defaults; override for a quick check via env vars, e.g.
+#   N_MC=60 B_PERM=200 Rscript R/05b_mccv_evaluation.R
+N_MC <- as.integer(Sys.getenv("N_MC", unset = "500")) # Monte Carlo repetitions
+B_PERM <- as.integer(Sys.getenv("B_PERM", unset = "10000")) # permutation reps (R04: 10k full run)
 M_IMP_PER_FOLD <- 20 # imputations averaged per fold [QUICK CHECK: set to 20 for full run]
 TRAIN_PROP_MC <- TRAIN_PROP # inherit from config (0.70)
 
@@ -177,17 +179,25 @@ predict_proba_mccv <- function(train_fold, test_fold) {
     tr <- train_fold |> dplyr::select(riesgo, dplyr::all_of(feats))
     te <- test_fold |> dplyr::select(riesgo, dplyr::all_of(feats))
 
-    # Remove zero-variance columns
-    rp <- recipes::recipe(riesgo ~ ., data = tr) |>
-      recipes::step_zv() |>
-      recipes::prep()
-    tr_baked <- recipes::bake(rp, new_data = tr)
-    te_baked <- recipes::bake(rp, new_data = te)
+    # Remove zero-variance predictors (base-R drop-in for recipes::step_zv();
+    # identical result, but avoids building a recipe object on every fit).
+    pred_cols <- setdiff(names(tr), "riesgo")
+    keep <- pred_cols[vapply(
+      tr[pred_cols],
+      function(z) {
+        z <- z[!is.na(z)]
+        length(unique(z)) > 1L
+      },
+      logical(1)
+    )]
 
     # Skip if all predictors were dropped
-    if (ncol(tr_baked) <= 1L) {
+    if (length(keep) == 0L) {
       next
     }
+
+    tr_baked <- tr[, c("riesgo", keep), drop = FALSE]
+    te_baked <- te[, c("riesgo", keep), drop = FALSE]
 
     w <- make_w(tr_baked$riesgo)
     fit <- suppressWarnings(
@@ -493,15 +503,9 @@ message(sprintf(
   n_perm_folds
 ))
 
-perm_auc <- numeric(B_PERM)
-
-pb_perm <- max(1L, B_PERM %/% 10L)
-
-for (b in seq_len(B_PERM)) {
-  if (b %% pb_perm == 0 || b == 1L) {
-    message(sprintf("  Permutation %d / %d", b, B_PERM))
-  }
-
+# One permutation = one self-contained unit of work (fully determined by
+# perm_seeds[b]), so results are identical whether run serially or in parallel.
+perm_one <- function(b) {
   set.seed(perm_seeds[b])
 
   # Shuffle outcome labels in the full dataset
@@ -580,8 +584,20 @@ for (b in seq_len(B_PERM)) {
     )
   }
 
-  perm_auc[b] <- mean(fold_aucs_b, na.rm = TRUE)
+  mean(fold_aucs_b, na.rm = TRUE)
 }
+
+# Parallelise across permutations. Override with options(mc.cores = N) if wanted.
+# On Windows, mclapply falls back to a single core automatically.
+n_cores <- getOption("mc.cores", max(1L, parallel::detectCores() - 1L))
+message(sprintf("  Parallelising %d permutations across %d core(s)...", B_PERM, n_cores))
+
+perm_auc <- unlist(
+  parallel::mclapply(seq_len(B_PERM), perm_one, mc.cores = n_cores),
+  use.names = FALSE
+)
+
+message(sprintf("  Done: %d permutations computed.", length(perm_auc)))
 
 saveRDS(perm_auc, cache_path("mccv_perm_auc.rds"))
 message(">> Saved permutation AUC distribution: cache/mccv_perm_auc.rds")

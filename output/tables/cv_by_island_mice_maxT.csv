@@ -1,0 +1,8 @@
+trait,WY_maxT_pooled,WY_maxT_median
+sepal_w,0.8982,0.9685
+sepal_l,0.9396,0.98
+petal_w,0.4515,0.4453
+petal_l,0.988,0.9985
+labellum_l,0.9174,0.997
+labellum_w,0.9006,0.98
+column_l,0.9026,0.9775

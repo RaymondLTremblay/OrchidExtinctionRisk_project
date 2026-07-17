@@ -1,0 +1,28 @@
+{
+  "upload_type": "software",
+  "title": "OrchidExtinctionRisk: code and data for \"Inherently at Risk: Low floral morphological variability predicts conservation risk\" (Caribbean Orchidaceae)",
+  "version": "1.0.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "description": "<p>Reproducible analysis pipeline, derived data, and generated figures accompanying the article <em>Inherently at Risk: Low floral morphological variability predicts conservation risk</em> (Cambridge Prisms: Extinction). The study evaluates whether reduced within-species floral morphological variability (species-level coefficients of variation, CV, for seven floral dimensions) is associated with elevated conservation risk in Caribbean orchids (n = 240 species), using class-weighted logistic regression across m = 100 multiple imputations, complete-subset BIC model selection, Monte Carlo cross-validation, a permutation test, phylogenetic re-analysis (Open Tree of Life), a single-island-endemism covariate, and collinearity and missingness diagnostics.</p><p><strong>Source code</strong> is licensed MIT (see LICENSE); <strong>data and figures</strong> are licensed CC-BY-4.0 (see LICENSE-DATA.md). Raw floral measurements are derived from Ackerman (2014), <em>Orchid Flora of the Greater Antilles</em>; the original flora is not redistributed here.</p>",
+  "keywords": [
+    "intraspecific trait variation",
+    "floral morphology",
+    "conservation triage",
+    "extinction risk",
+    "coefficient of variation",
+    "BIC model selection",
+    "multiple imputation",
+    "Monte Carlo cross-validation",
+    "phylogenetic comparative methods",
+    "Orchidaceae",
+    "Caribbean"
+  ],
+  "creators": [
+    { "name": "Tremblay, Raymond L.", "affiliation": "Department of Biology, University of Puerto Rico, Humacao, Puerto Rico, USA" },
+    { "name": "Leon-Rodríguez, Axel", "affiliation": "Department of Biological Sciences, Northern Illinois University, DeKalb, Illinois, USA" },
+    { "name": "Colon-Miranda, Jose D.", "affiliation": "Department of Biology, University of Puerto Rico, Humacao, Puerto Rico, USA" },
+    { "name": "Melendez Hebib, Valeria", "affiliation": "USDA Children's Nutrition Research Center, Department of Pediatrics, Baylor College of Medicine, Houston, Texas, USA" }
+  ]
+}

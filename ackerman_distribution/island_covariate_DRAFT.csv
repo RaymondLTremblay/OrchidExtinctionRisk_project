@@ -1,0 +1,228 @@
+species,riesgo,single_island,n_islands,mainland,match,islands
+Campylocentrum schiedei,Not_Threatened,0,1,1,exact,Jamaica
+Dendrophylax alcoa,Threatened,0,2,0,exact,Cuba;Hisp
+Dendrophylax constanzense,Threatened,1,1,0,exact,Hisp
+Dendrophylax helorrhiza,Threatened,1,1,0,exact,Hisp
+Dendrophylax macrocarpa,Threatened,1,1,0,exact,Hisp
+Dilomilis bissei,Threatened,1,1,0,exact,Cuba
+Dilomilis scirpoidea,Threatened,1,1,0,exact,Hisp
+Domingoa nodosa,Threatened,1,1,0,exact,Hisp
+Eltropectris calcarata,Threatened,0,7,1,alias,Bah;Cuba;Hisp;Jamaica;L:Grenada;L:Trinidad;PR
+Encyclia grisebachia,Threatened,1,1,0,fuzzy,Cuba
+Epidendrum bahorucense,Threatened,1,1,0,exact,Hisp
+Epidendrum crenulifforme,Threatened,1,1,0,fuzzy,Hisp
+Epidendrum dodii,Threatened,1,1,0,exact,Hisp
+Epidendrum zanonii,Threatened,1,1,0,exact,Hisp
+Eurystyles alticola,Threatened,1,1,0,exact,Hisp
+Lepanthes cassicula,Threatened,1,1,0,exact,Hisp
+Lepanthes constanzae,Threatened,1,1,0,exact,Hisp
+Lepanthes cryptantha,Threatened,1,1,0,exact,Hisp
+Lepanthes domingensis,Threatened,1,1,0,exact,Hisp
+Lepanthes eltoroensis,Threatened,1,1,0,exact,PR
+Lepanthes palatiflora,Threatened,1,1,0,exact,Hisp
+Lepanthes rudipetala,Threatened,1,1,0,exact,Hisp
+Lepanthes striatifolia,Threatened,1,1,0,exact,Hisp
+Lepanthes tenuis,Threatened,1,1,0,exact,Hisp
+Lepanthes teretipetala,Threatened,1,1,0,exact,Hisp
+Lepanthopsis aristata,Threatened,1,1,0,exact,Hisp
+Lepanthopsis atrosetifera,Threatened,1,1,0,exact,Hisp
+Lepanthopsis moniliformis,Threatened,1,1,0,exact,Hisp
+Lepanthopsis stellaris,Threatened,1,1,0,exact,Hisp
+Ornithidium doldeedodii,Threatened,1,1,0,fuzzy,Hisp
+Pleurothallis alainii,Threatened,1,1,0,exact,Hisp
+Pleurothallis ciliifera,Threatened,1,1,0,exact,Hisp
+Pleurothallis cymbiformis,Threatened,1,1,0,exact,Hisp
+Pleurothallis Jesupii,Threatened,1,1,0,exact,Hisp
+Pleurothallis miguelii,Threatened,1,1,0,exact,Hisp
+Pleurothallis oricola,Threatened,1,1,0,exact,Cuba
+Pleurothallis privig,Threatened,1,1,0,fuzzy,Hisp
+Pleurothallis spiloporphyrea,Threatened,1,1,0,exact,Hisp
+Psychilis dodii,Threatened,1,1,0,exact,Hisp
+Psychilis domingensis,Threatened,1,1,0,exact,Hisp
+Psychilis rubenia,Threatened,1,1,0,fuzzy,Hisp
+Psychilis vernicosa,Threatened,1,1,0,exact,Hisp
+Quisqueya karstii,Threatened,1,1,0,exact,Hisp
+Quisqueya rosea,Threatened,1,1,0,exact,Hisp
+Tetramicra zanonii,Threatened,1,1,0,exact,Hisp
+Tolumnia arizajulia,Threatened,1,1,0,fuzzy,Hisp
+Tolumnia caribensis,Threatened,1,1,0,exact,Hisp
+Tolumnia gundlachii,Threatened,0,2,0,exact,Cuba;Hisp
+Tolumnia henekenii,Threatened,1,1,0,exact,Hisp
+Tolumnia tuerckheimii,Threatened,1,1,0,exact,Hisp
+Tolumnia usneoides,Threatened,1,1,0,exact,Cuba
+trichopilia fragrans,Threatened,0,2,1,exact,Cuba;Hisp
+Broughtonia sanguinea,Not_Threatened,1,1,0,exact,Jamaica
+Camaridium micranthum,Not_Threatened,0,3,1,exact,Cuba;Hisp;Jamaica
+Campylocentrum fasciola,Not_Threatened,0,5,1,exact,Cuba;Hisp;Jamaica;L:Trinidad;PR
+Campylocentrum jamaicense,Not_Threatened,0,8,1,exact,Bah;Cuba;Jamaica;L:Dominica;L:Guadeloupe;L:Martinique;L:Trinidad;PR
+Campylocentrum poeppigii,Not_Threatened,0,1,1,exact,Cuba
+Catasetum integerrimum,Not_Threatened,0,1,1,exact,Cuba
+Cyrtopodium punctatum,Not_Threatened,0,4,1,exact,Cay;Cuba;Hisp;PR
+Encyclia cajabanensis,Not_Threatened,1,1,0,fuzzy,Cuba
+Epidendrum ackermanii,Not_Threatened,1,1,0,exact,PR
+Epidendrum amphistomum,Not_Threatened,0,2,1,exact,Cuba;Hisp
+Epidendrum anceps,Not_Threatened,0,18,1,exact,Cuba;Hisp;Jamaica;L:Barbados;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Saba;L:St. Eustatius;L:St. Kitts;L:St. Lucia;L:St. Martin;L:St. Vincent;L:Tobago;L:Trinidad;PR;VI
+Epidendrum angustilobum,Not_Threatened,0,10,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:St. Lucia;L:St. Vincent;PR
+Epidendrum boricuarum,Not_Threatened,0,2,0,exact,Hisp;PR
+Epidendrum boricuomutelianum,Not_Threatened,1,1,0,exact,PR
+Epidendrum caribiorum,Not_Threatened,0,4,0,exact,Cuba;Hisp;Jamaica;L:Trinidad
+Epidendrum ciliare,Not_Threatened,0,16,1,exact,L:Antigua;L:Barbados;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Nevis;L:Saba;L:St. Eustatius;L:St. Kitts;L:St. Lucia;L:St. Martin;L:St. Vincent;L:Trinidad;PR;VI
+Epidendrum diffusum,Not_Threatened,0,3,1,exact,Cuba;Jamaica;L:Trinidad
+Epidendrum floridense,Not_Threatened,0,2,1,exact,Cuba;Hisp
+Epidendrum nocturnum,Not_Threatened,0,13,1,exact,Bah;Cay;Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:St. Vincent;L:Tobago;L:Trinidad;PR
+Epidendrum orientale,Not_Threatened,0,3,0,exact,Cuba;Hisp;Jamaica
+Epidendrum radicans,Not_Threatened,0,2,1,exact,Cuba;PR
+Epidendrum ramosum,Not_Threatened,0,10,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:St. Lucia;L:St. Vincent;PR
+Epidendrum repens,Not_Threatened,0,3,1,exact,Cuba;Hisp;Jamaica
+Epidendrum rigidum,Not_Threatened,0,14,1,exact,Bah;Cay;Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:St. Lucia;L:St. Vincent;L:Tobago;L:Trinidad;PR
+Epidendrum rivulare,Not_Threatened,0,3,0,exact,Cuba;Hisp;Jamaica
+Epidendrum serrulatum,Not_Threatened,0,3,0,exact,Cuba;Hisp;Jamaica
+Epidendrum strobiliferum,Not_Threatened,0,14,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Montserrat;L:Saba;L:St. Lucia;L:St. Vincent;L:Tobago;L:Trinidad;PR
+Epidendrum verrucosum,Not_Threatened,0,2,1,exact,Cuba;Jamaica
+Epidendrum vincentinum,Not_Threatened,0,9,1,exact,Cuba;Hisp;L:Dominica;L:Guadeloupe;L:Martinique;L:St. Lucia;L:St. Vincent;L:Trinidad;PR
+Eulophia alta,Not_Threatened,0,15,1,exact,Bah;Cuba;Hisp;Jamaica;L:Antigua;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Montserrat;L:St. Lucia;L:St. Vincent;L:Trinidad;PR;VI
+Habberia alata,Not_Threatened,0,15,1,alias,Bah;Cuba;Hisp;Jamaica;L:Antigua;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:St. Lucia;L:St. Vincent;L:Tobago;L:Trinidad;PR;VI
+Habberia eustachya,Not_Threatened,0,5,1,alias,Cuba;Hisp;Jamaica;L:Guadeloupe;PR
+Habberia floribunda,Not_Threatened,0,3,1,alias,Bah;Cuba;L:Guadeloupe
+Habberia monorrhiza,Not_Threatened,0,15,1,alias,Cuba;Hisp;Jamaica;L:Antigua;L:Barbados;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:St. Lucia;L:St. Vincent;L:Tobago;L:Trinidad;PR;VI
+Habberia quinqueseta,Not_Threatened,0,5,1,alias,Bah;Cuba;Hisp;Jamaica;L:Trinidad
+Habberia repens,Not_Threatened,0,5,1,alias,Cuba;Hisp;Jamaica;L:Trinidad;PR
+Hapalorchis lineatus,Not_Threatened,0,5,1,exact,Cuba;Hisp;Jamaica;L:Trinidad;PR
+Ionopsis satyrioides,Not_Threatened,0,8,1,exact,Cuba;Hisp;Jamaica;L:Guadeloupe;L:Martinique;L:St. Lucia;L:Trinidad;PR
+Ionopsis utricularioides,Not_Threatened,0,13,1,exact,Cay;Cuba;Hisp;Jamaica;L:Dominica;L:Guadeloupe;L:Martinique;L:Montserrat;L:St. Lucia;L:St. Vincent;L:Trinidad;PR;VI
+Isochilus linearis,Not_Threatened,0,11,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Guadeloupe;L:Martinique;L:Montserrat;L:St. Lucia;L:St. Vincent;L:Trinidad;PR
+Jacquiniella globosa,Not_Threatened,0,15,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Saba;L:St. Eustatius;L:St. Kitts;L:St. Lucia;L:St. Vincent;L:Tobago;L:Trinidad;PR
+Jacquiniella teretifolia,Not_Threatened,0,6,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Guadeloupe;PR
+Leochilus labiatus,Not_Threatened,0,11,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Guadeloupe;L:Martinique;L:St. Lucia;L:St. Vincent;L:Tobago;L:Trinidad;PR
+Lepanthes rubripetala,Not_Threatened,1,1,0,exact,PR
+Lepanthes selenitepala (ackermanii),Not_Threatened,1,1,0,exact,PR
+Lepanthes woodburya,Not_Threatened,1,1,0,fuzzy,PR
+Lepanthopsis barahonensis,Not_Threatened,1,1,0,exact,Hisp
+Liparis nervosa,Not_Threatened,0,13,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:St. Eustatius;L:St. Lucia;L:St. Vincent;L:Trinidad;PR;VI
+Malaxis massonii,Not_Threatened,0,10,1,exact,Hisp;L:Dominica;L:Guadeloupe;L:Martinique;L:Montserrat;L:St. Kitts;L:St. Lucia;L:Tobago;L:Trinidad;PR
+Malaxis spicata,Not_Threatened,0,6,1,exact,Bah;Cuba;Hisp;Jamaica;L:Dominica;L:Trinidad
+Microchilus familiaris,Not_Threatened,0,6,0,exact,Cuba;Hisp;L:Dominica;L:Guadeloupe;L:Martinique;PR
+Microchilus hirtellus,Not_Threatened,0,14,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Montserrat;L:St. Eustatius;L:St. Lucia;L:St. Vincent;L:Trinidad;PR;VI
+Microchilus plantagineus,Not_Threatened,0,14,0,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Montserrat;L:Saba;L:St. Eustatius;L:St. Kitts;L:St. Vincent;L:Trinidad;PR
+Mormolyca pudica,Not_Threatened,0,5,0,exact,Cuba;Hisp;Jamaica;L:Guadeloupe;PR
+Myrmecophila thomsonia,Not_Threatened,1,1,0,fuzzy,Cay
+Myrmecophila thomsonia minor,Not_Threatened,1,1,0,fuzzy,Cay
+Oeceoclades maculata,Not_Threatened,0,12,1,exact,Bah;Cay;Cuba;Hisp;Jamaica;L:Guadeloupe;L:Martinique;L:Saba;L:St. Eustatius;L:St. Lucia;PR;VI
+Oncidium altissimum,Not_Threatened,0,9,1,exact,L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Montserrat;L:St. Lucia;L:St. Vincent;PR;VI
+Ornithidium coccieum,Not_Threatened,0,10,1,fuzzy,Hisp;L:Dominica;L:Grenada;L:Martinique;L:St. Eustatius;L:St. Kitts;L:St. Lucia;L:St. Vincent;L:Trinidad;PR
+Phaius tancarvilleae,Not_Threatened,0,4,1,exact,Cuba;Jamaica;L:Trinidad;PR
+Platythelys querceticola,Not_Threatened,0,7,1,exact,Bah;Cuba;Hisp;Jamaica;L:Guadeloupe;L:Martinique;L:St. Kitts
+Pleurothallis ALpestris,Not_Threatened,1,1,0,exact,Jamaica
+Pleurothallis angustifolia,Not_Threatened,0,6,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Guadeloupe;PR
+Pleurothallis cordniculata,Not_Threatened,0,4,1,fuzzy,Cuba;Hisp;Jamaica;L:Trinidad
+Pleurothallis domingensis,Not_Threatened,0,4,0,exact,Cuba;Hisp;Jamaica;PR
+Pleurothallis oblongifolia,Not_Threatened,0,4,1,exact,Cuba;Hisp;Jamaica;PR
+Pleurothallis pruinosa,Not_Threatened,0,10,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:St. Lucia;L:Trinidad;PR
+Pleurothallis pubescens,Not_Threatened,0,2,1,exact,Hisp;PR
+Pleurothallis quadrifida,Not_Threatened,0,4,1,exact,Cuba;Hisp;Jamaica;PR
+Pleurothallis ruscifolia,Not_Threatened,0,10,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:St. Vincent;L:Trinidad;PR
+Pleurothallis schaferi,Not_Threatened,0,2,0,exact,Cuba;Hisp
+Pleurothallis sertularioides,Not_Threatened,0,3,1,exact,Cuba;Jamaica;L:Trinidad
+Polystachya concreta,Not_Threatened,0,19,1,exact,Bah;Cay;Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Montserrat;L:Saba;L:St. Eustatius;L:St. Kitts;L:St. Lucia;L:St. Vincent;L:Tobago;L:Trinidad;PR;VI
+Polystachya foliosa,Not_Threatened,0,11,1,exact,Bah;Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Montserrat;L:Trinidad;PR;VI
+Ponthieva racemosa,Not_Threatened,0,11,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:St. Kitts;L:St. Vincent;PR;VI
+Ponthieva ventricosa,Not_Threatened,0,4,0,exact,Cuba;Hisp;Jamaica;PR
+Prescottia oligantha,Not_Threatened,0,14,1,exact,Bah;Cay;Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Montserrat;L:St. Eustatius;L:St. Lucia;PR;VI
+Prescottia stachyodes,Not_Threatened,0,13,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:St. Eustatius;L:St. Lucia;L:St. Vincent;L:Trinidad;PR;VI
+Prosthechea boothia,Not_Threatened,0,4,1,fuzzy,Bah;Cay;Cuba;Hisp
+Prosthechea cochleata,Not_Threatened,0,11,1,exact,Bah;Cay;Cuba;Hisp;Jamaica;L:Dominica;L:Guadeloupe;L:Martinique;L:Trinidad;PR;VI
+Prosthechea fragrans,Not_Threatened,0,6,1,exact,Cuba;Jamaica;L:Dominica;L:Martinique;L:St. Vincent;L:Trinidad
+Prosthechea fuertesii,Not_Threatened,0,2,0,exact,Cuba;Hisp
+Prosthechea pygmaea,Not_Threatened,0,6,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Trinidad;PR
+Psychilis atropurpurea,Not_Threatened,1,1,0,exact,Hisp
+Psychilis krugii,Not_Threatened,1,1,0,exact,PR
+Psychilis macconnelliae,Not_Threatened,0,2,1,exact,PR;VI
+Psychilis monensis,Not_Threatened,1,1,0,exact,PR
+Sacoila lanceolata,Not_Threatened,0,21,1,exact,Bah;Cay;Cuba;Hisp;Jamaica;L:Antigua;L:Barbados;L:Barbuda;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Montserrat;L:St. Eustatius;L:St. Lucia;L:St. Martin;L:St. Vincent;L:Tobago;L:Trinidad;PR;VI
+Spathoglottis plicata,Not_Threatened,0,12,1,exact,Cuba;Hisp;L:Dominica;L:Guadeloupe;L:Marie-Galante;L:Martinique;L:Montserrat;L:St. Kitts;L:St. Lucia;L:St. Vincent;PR;VI
+Tolumnia compressicaulis,Not_Threatened,1,1,0,exact,Hisp
+Tolumnia guianensis,Not_Threatened,1,1,0,exact,Hisp
+Tolumnia pulchella,Not_Threatened,1,1,0,exact,Jamaica
+Tolumnia scandens,Not_Threatened,1,1,0,exact,Hisp
+Tolumnia sylvestris,Not_Threatened,1,1,0,exact,Cuba
+Tolumnia triquetra,Not_Threatened,1,1,0,exact,Jamaica
+Tolumnia variegata,Not_Threatened,0,5,1,exact,Cay;Cuba;Hisp;PR;VI
+Trichocentrum undulatum,Not_Threatened,0,8,1,exact,Bah;Cuba;Jamaica;L:Dominica;L:Grenada;L:Martinique;L:St. Lucia;L:St. Vincent
+Triphora surimensis,Not_Threatened,0,9,1,fuzzy,Cuba;Hisp;Jamaica;L:Dominica;L:Guadeloupe;L:Martinique;L:St. Lucia;L:Trinidad;PR
+Vanilla barbellata,Not_Threatened,0,5,1,exact,Bah;Cuba;Hisp;PR;VI
+Vanilla bicolor,Not_Threatened,0,6,1,exact,Cuba;Hisp;Jamaica;L:Grenada;L:Tobago;L:Trinidad
+Vanilla claviculata,Not_Threatened,0,6,1,exact,Cay;Cuba;Hisp;Jamaica;PR;VI
+Vanilla dillonia,Not_Threatened,0,4,1,fuzzy,Cuba;Hisp;Jamaica;PR
+Vanilla mexica,Not_Threatened,0,12,1,fuzzy,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:St. Lucia;L:Tobago;L:Trinidad;PR;VI
+Vanilla planifolia,Not_Threatened,0,10,1,exact,Cuba;Hisp;L:Antigua;L:Dominica;L:Grenada;L:Guadeloupe;L:Marie-Galante;L:Martinique;PR;VI
+Vanilla poitaei,Not_Threatened,0,5,0,exact,Bah;Cuba;Hisp;L:Trinidad;PR
+Wullschlaegelia aphylla,Not_Threatened,0,2,1,exact,Cuba;Jamaica
+Zeuxine strateumatica,Not_Threatened,0,4,1,exact,Bah;Cuba;Jamaica;PR
+Basiphyllaea corallicola,Not_Threatened,0,4,1,exact,Bah;Cuba;Hisp;PR
+Bletia patula,Threatened,0,3,1,exact,Cuba;Hisp;PR
+Campylocentrum pygmaeum,Threatened,0,2,0,exact,L:Guadeloupe;PR
+Encyclia bocourtii,Threatened,1,1,0,exact,Cuba
+Encyclia phoenicea,Not_Threatened,0,2,0,exact,Cay;Cuba
+Lankesterella alainii,Threatened,0,2,0,exact,Cuba;Hisp
+Lankesterella glandula,Threatened,1,1,0,exact,Hisp
+Lepanthopsis microlepanthes,Threatened,0,3,0,exact,Cuba;Hisp;Jamaica
+Ponthieva brittoniae,Threatened,0,3,1,exact,Bah;Cuba;Hisp
+Quisqueya ekmanii,Threatened,1,1,0,exact,Hisp
+Sudamerlycaste pegueroi,Threatened,0,3,0,exact,Cuba;Hisp;PR
+Bletia purpurea,Not_Threatened,0,6,1,exact,Bah;Cuba;Hisp;Jamaica;L:Barbados;L:Guadeloupe
+Brassavola cucullata,Not_Threatened,0,12,1,exact,L:Antigua;L:Dominica;L:Grenada;L:Guadeloupe;L:Montserrat;L:Saba;L:St. Eustatius;L:St. Martin;L:St. Vincent;L:Tobago;L:Trinidad;VI
+Brassavola nodosa,Not_Threatened,0,3,1,exact,Cay;Jamaica;PR
+Brassavola subulifolia,Not_Threatened,1,1,0,exact,Jamaica
+Brassia caudata,Not_Threatened,0,4,1,exact,Cuba;Hisp;Jamaica;L:Trinidad
+Brassia maculata,Not_Threatened,0,1,1,exact,Jamaica
+Bulbophyllum pachyrachis,Not_Threatened,0,5,1,exact,Cuba;Hisp;Jamaica;L:Trinidad;PR
+Campylocentrum micranthum,Not_Threatened,0,4,0,exact,Hisp;Jamaica;L:Guadeloupe;PR
+Cochleanthes flabelliformis,Not_Threatened,0,5,1,exact,Cuba;Hisp;Jamaica;L:Trinidad;PR
+Coelia triptera,Not_Threatened,0,3,1,exact,Cuba;Jamaica;L:Trinidad
+Comparettia falcata,Not_Threatened,0,4,1,exact,Cuba;Hisp;Jamaica;PR
+Corymborkis flava,Not_Threatened,0,4,1,exact,Cuba;Hisp;Jamaica;L:Trinidad
+Cranichis diphylla,Not_Threatened,0,3,1,exact,Cuba;Hisp;Jamaica
+Cranichis muscosa,Not_Threatened,0,16,1,exact,Bah;Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Montserrat;L:St. Kitts;L:St. Lucia;L:St. Vincent;L:Tobago;L:Trinidad;PR;VI
+Cranichis ovata,Not_Threatened,0,8,0,exact,Cuba;Hisp;L:Dominica;L:Grenada;L:Guadeloupe;L:Montserrat;L:St. Lucia;L:Trinidad
+Cranichis tenuis,Not_Threatened,0,3,0,exact,Cuba;Hisp;PR
+Cranichis wageneri,Not_Threatened,0,3,1,exact,Cuba;Hisp;Jamaica
+Cyclopogon cranichoides,Not_Threatened,0,11,1,exact,Bah;Cay;Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:St. Lucia;PR;VI
+Cyclopogon elatus,Not_Threatened,0,16,1,exact,Cay;Cuba;Hisp;Jamaica;L:Antigua;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Montserrat;L:St. Eustatius;L:St. Lucia;L:St. Martin;L:Trinidad;PR;VI
+Cyrtochilum meirax,Not_Threatened,0,2,1,exact,L:Guadeloupe;PR
+Dendrophylax porrectus,Not_Threatened,0,4,0,exact,Cuba;Hisp;Jamaica;PR
+Dichaea glauca,Not_Threatened,0,3,1,exact,Cuba;Hisp;Jamaica
+Dichaea graminoides,Not_Threatened,0,3,1,exact,Cuba;Hisp;Jamaica
+Dichaea pendula,Not_Threatened,0,7,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Guadeloupe;L:Martinique;PR
+Dichaea trichocarpa,Not_Threatened,0,4,1,exact,Cuba;Hisp;Jamaica;L:Trinidad
+Domingoa haematochila,Not_Threatened,0,3,0,exact,Cuba;Hisp;PR
+Elleanthus cephalotus,Not_Threatened,0,8,0,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Martinique;L:St. Vincent;L:Trinidad
+Elleanthus cordidactylus,Not_Threatened,0,4,0,exact,Cuba;Hisp;Jamaica;PR
+Encyclia fucata,Not_Threatened,0,6,1,exact,Bah;Cay;Cuba;Jamaica;PR;VI
+Galeandra beyrichii,Not_Threatened,0,3,1,exact,Hisp;Jamaica;PR
+Goodyera striata,Not_Threatened,0,1,1,exact,Hisp
+Govenia utriculata,Not_Threatened,0,5,1,exact,Bah;Cuba;Hisp;Jamaica;PR
+Heterotaxis sessilis,Not_Threatened,0,4,1,exact,Cuba;Hisp;Jamaica;L:Trinidad
+Leochilus scriptus,Not_Threatened,0,3,1,exact,Cuba;Hisp;L:Trinidad
+Liparis vexillifera,Not_Threatened,0,5,1,exact,Cuba;Hisp;Jamaica;L:Trinidad;PR
+Malaxis major,Not_Threatened,0,4,0,exact,L:Dominica;L:Guadeloupe;L:Martinique;PR
+Malaxis unifolia,Not_Threatened,0,3,1,exact,Cuba;Hisp;Jamaica
+Mesadenus lucayanus,Not_Threatened,0,7,1,exact,Bah;Cuba;Hisp;L:Antigua;L:St. Eustatius;PR;VI
+Nidema ottonis,Not_Threatened,0,6,1,exact,Bah;Cuba;Hisp;Jamaica;L:Trinidad;PR
+Oncidium ensatum,Not_Threatened,0,2,1,exact,Bah;Cuba
+Ornithidium inflexum,Not_Threatened,0,5,0,exact,Hisp;L:Dominica;L:Grenada;L:Martinique;L:St. Kitts
+Pleurothallis aristata,Not_Threatened,0,8,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Guadeloupe;L:Martinique;L:St. Lucia;PR
+Pleurothallis denticulata,Not_Threatened,0,2,0,exact,Cuba;Hisp
+Pleurothallis gelida,Not_Threatened,0,4,1,exact,Cuba;Hisp;Jamaica;PR
+Pleurothallis tribuloides,Not_Threatened,0,4,1,exact,Cuba;Hisp;Jamaica;L:Trinidad
+Psilochilus macrophyllus,Not_Threatened,0,12,1,exact,Cuba;Hisp;Jamaica;L:Dominica;L:Grenada;L:Guadeloupe;L:Martinique;L:Montserrat;L:St. Lucia;L:St. Vincent;L:Trinidad;PR
+Stelis pygmaea,Not_Threatened,0,6,0,exact,Hisp;L:Dominica;L:Guadeloupe;L:Martinique;L:St. Vincent;PR
+Tolumnia prionochila,Not_Threatened,0,2,1,exact,PR;VI
+Triphora amazonica,Not_Threatened,0,3,1,exact,Hisp;L:Trinidad;PR
+Tropidia polystachya,Not_Threatened,0,5,1,exact,Cay;Cuba;Hisp;Jamaica;L:Trinidad
+Xylobium foveatum,Not_Threatened,0,1,1,exact,Jamaica
+Zootrophion atropurpureum,Not_Threatened,0,3,1,exact,Cuba;Hisp;Jamaica
+Broughtonia ortgiesia,Threatened,1,1,0,fuzzy,Cuba
+Cyclopogon miradorensis,Threatened,0,5,1,exact,Cuba;Hisp;Jamaica;L:Dominica;PR
+Cyrtochilum dodianum,Threatened,1,1,0,exact,Hisp
+Epidendrum abbottii,Threatened,1,1,0,exact,Hisp
+Neocogniauxia hexaptera,Threatened,1,1,0,exact,Hisp

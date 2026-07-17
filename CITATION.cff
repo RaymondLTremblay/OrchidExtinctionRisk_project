@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "OrchidExtinctionRisk: code and data for \"Inherently at Risk: Low floral morphological variability predicts conservation risk\""
+version: 1.0.0
+type: software
+license: MIT
+repository-code: "https://github.com/RaymondLTremblay/OrchidExtinctionRisk_project"
+authors:
+  - family-names: Tremblay
+    given-names: Raymond L.
+    affiliation: "University of Puerto Rico, Humacao, Puerto Rico, USA"
+  - family-names: Leon-Rodríguez
+    given-names: Axel
+    affiliation: "Northern Illinois University, DeKalb, Illinois, USA"
+  - family-names: Colon-Miranda
+    given-names: Jose D.
+    affiliation: "University of Puerto Rico, Humacao, Puerto Rico, USA"
+  - family-names: Melendez Hebib
+    given-names: Valeria
+    affiliation: "Baylor College of Medicine, Houston, Texas, USA"
+keywords:
+  - intraspecific trait variation
+  - floral morphology
+  - conservation triage
+  - extinction risk
+  - Orchidaceae
+  - Caribbean
+# After minting on Zenodo, add:
+# doi: 10.5281/zenodo.XXXXXXX

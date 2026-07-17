@@ -25,6 +25,13 @@ set.seed(SEED)
 # -----------------------------------------------------------------------------
 RAW_DATA_FILE <- "data/raw/Orchid_list_FINAL.csv"
 
+# Regions to keep. The analysis is restricted to the CARIBBEAN only: all floral
+# measurements come from a single source (Ackerman), which holds data-collection
+# method constant. Preliminary work showed Australian taxa behaved differently,
+# so mixing regions/sources would introduce between-source heterogeneity.
+# (01_data_prep.R filters raw data on `location %in% LOCATIONS_KEEP`.)
+LOCATIONS_KEEP <- c("Caribbean")
+
 # The 7 focal FLORAL CV traits used as predictors.
 # Excluded: Cv_un_flower_stem, Cv_un_leaf_width (vegetative, outside hypothesis),
 #           Cv_un_mean (derived summary, linear combination of other predictors),

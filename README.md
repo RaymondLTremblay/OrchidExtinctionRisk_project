@@ -1,165 +1,137 @@
-# OrchidExtinctionRisk_project
+# OrchidExtinctionRisk
 
-Reproducible analysis pipeline for assessing Caribbean orchid extinction risk
-from within-species floral morphological variability (coefficient of variation, CV).
-The pipeline uses multiple imputation, BIC-based model selection, and Monte Carlo
-cross-validation to evaluate whether reduced floral CV predicts conservation threat
-status in Caribbean orchid species.
+Reproducible analysis pipeline, derived data, and figures for:
+
+> **Inherently at Risk: Low floral morphological variability predicts conservation risk.**
+> Tremblay RL, Leon-Rodríguez A, Colon-Miranda JD, Melendez Hebib V.
+> *Cambridge Prisms: Extinction* (manuscript EXT-2026-0015).
+
+The study tests whether reduced **within-species floral morphological variability**
+— species-level coefficients of variation (CV) for seven floral dimensions —
+is associated with higher conservation risk in Caribbean orchids (*n* = 240 species).
+The pipeline uses multiple imputation (MICE, *m* = 100), class-weighted logistic
+regression, complete-subset BIC model selection (127 candidate models), Monte Carlo
+cross-validation (*N* = 500), a permutation test, a phylogenetic re-analysis, a
+single-island-endemism covariate, and collinearity and missingness diagnostics.
+
+**Data/code DOI:** _to be inserted on Zenodo publication_ (`10.5281/zenodo.XXXXXXX`).
 
 ---
 
 ## Repository structure
 
 ```
-OrchidExtinctionRisk_project/
+OrchidExtinctionRisk/
+├── R/                       # analysis scripts (run in order; see table below)
 ├── data/
-│   └── raw/
-│       └── Orchid_list_FINAL_filled.csv   # Raw floral measurements and IUCN status
-├── R/
-│   ├── 00_config.R                        # Global settings, paths, palette
-│   ├── 00a_fill_australian_status.R       # One-time IUCN status filling utility
-│   ├── 00b_clear_cache.R                  # Cache clearing utility
-│   ├── 01_data_prep.R                     # Data loading, CV computation, filtering
-│   ├── 02_imputation.R                    # MICE imputation (m = 100)
-│   ├── 03_model_selection.R               # BIC model selection (127 subsets)
-│   ├── 04_inference.R                     # Sign direction and marginal ORs
-│   ├── 05_prediction.R                    # Triage score predictions
-│   ├── 05b_mccv_evaluation.R              # Monte Carlo CV (N = 500 folds)
-│   ├── 06_figures.R                       # Figures 1, 2, 4, 5
-│   ├── fig3_marginal_effects.R            # Figure 3 (marginal logistic curves)
-│   ├── 07_priority_list.R                 # Priority ranking of unassessed species
-│   ├── 08_labellum_discrepancy_check.R    # Diagnostic: labellum missingness analysis
-│   └── 99_compile_results.R              # Compile all tables and results
+│   ├── raw/                 # compiled source tables (see "Data provenance")
+│   └── processed/           # orchid_clean.csv (CVs + status, Caribbean subset)
+├── ackerman_distribution/   # island-endemism covariate extraction + island_covariate.csv
 ├── output/
-│   ├── figures/                           # Generated figures (not tracked)
-│   └── tables/                            # Generated tables and diagnostic CSVs
-├── cache/                                 # Imputation and MCCV objects (not tracked)
-├── OrchidExtinctionRisk.Rproj
-└── README.md
+│   ├── tables/              # all result and diagnostic CSVs
+│   └── figures/             # generated figures (main + supplementary)
+├── README.md
+├── LICENSE                  # MIT (code)
+├── LICENSE-DATA.md          # CC-BY-4.0 (data + figures) + raw-data provenance
+├── CITATION.cff
+└── .zenodo.json
 ```
+
+> `cache/` (imputation, phylogeny, and MCCV objects) and the original Ackerman (2014)
+> source PDFs are **not** included in this archive. All cache objects are regenerated
+> by running the pipeline in order.
 
 ---
 
 ## Pipeline execution order
 
-Scripts must be run in the following order. Steps 2 and 5b are
-computationally intensive and intended to run overnight.
+`00_config.R` is sourced automatically by every script. Steps marked **slow** are
+computationally intensive (intended to run sequentially, e.g. overnight); they write
+cache objects that the downstream scripts reuse.
 
-| Step | Script | Description | Runtime |
-|------|--------|-------------|---------|
-| 1 | `00_config.R` | Sourced automatically by all scripts | — |
-| 2 | `01_data_prep.R` | Load raw data, compute CV, filter to Caribbean | Fast |
-| 3 | `02_imputation.R` | MICE imputation, m = 100 datasets | **Slow** |
-| 4 | `03_model_selection.R` | BIC selection across 127 candidate models | Moderate |
-| 5 | `04_inference.R` | Pooled ORs via Rubin's rules | Fast |
-| 6 | `05_prediction.R` | Generate triage scores | Fast |
-| 7 | `05b_mccv_evaluation.R` | Monte Carlo CV, N = 500 folds | **Slow** |
-| 8 | `06_figures.R` | Produce Figures 1, 2, 4, 5 | Fast |
-| 9 | `fig3_marginal_effects.R` | Produce Figure 3 | Fast |
-| 10 | `07_priority_list.R` | Rank unassessed species by predicted risk | Fast |
-| 11 | `99_compile_results.R` | Compile all model tables and results | Fast |
+| Step | Script | Description | Cost |
+|---|---|---|---|
+| 1 | `01_data_prep.R` | Load source tables, compute small-sample-corrected CVs, filter to Caribbean | fast |
+| 2 | `01b_descriptive_table.R` | Table 1: median CV / IQR and Cliff's δ by status | fast |
+| 3 | `02_imputation.R` | MICE (predictive mean matching), *m* = 100 imputations | **slow** |
+| 4 | `03_model_selection.R` | Class-weighted logistic BIC selection across 127 subsets | moderate |
+| 5 | `04_inference.R` | Sign-direction analysis and pooled marginal odds ratios (Rubin's rules) | fast |
+| 6 | `05_prediction.R` | Triage-score predictions | fast |
+| 7 | `05b_mccv_evaluation.R` | Monte Carlo CV (*N* = 500) + permutation test (*B* = 10,000) | **slow** |
+| 8 | `06_figures.R` | Figure 2 and Figures S1–S3 | fast |
+| 9 | `fig3_marginal_effects.R` | Figure 1 (marginal logistic CV curves) | fast |
+| 10 | `07_priority_list.R` | Rank unassessed species by predicted risk | fast |
+| 11 | `09_phylogeny.R` | Open Tree of Life phylogeny + Fritz & Purvis *D* (Table S2) | moderate |
+| 12 | `10_phylo_model_selection.R` | Full 127-model BIC re-selection under phylogenetic logistic regression (Table S3) | **slow** |
+| 13 | `11_glmm_robustness.R` | Class-weighted genus-random-effect GLMM (Table S4) | moderate |
+| 14 | `12_phylo_coefficients.R` | phyloglm α / residual phylogenetic signal | fast |
+| 15 | `13_pglmm_phylo_mixed.R` | Phylogenetic- and genus-random-effect mixed models (Table S4) | moderate |
+| 16 | `14_collinearity.R` | Spearman correlation matrix + VIFs (Table S5, Figure S4) | fast |
+| 17 | `15_missingness.R` | Missingness mechanism + imputation robustness (Tables S6–S7, Figure S5) | fast |
+| 18 | `16_covariate_island.R` | Single-island-endemism covariate (Table S8) | moderate |
+| 19 | `fig_island_adjusted.R` | Figure S6 (island-adjusted predicted probabilities) | fast |
+| 20 | `18_interaction_models.R` | Targeted interaction models among leading traits (Table S9) | moderate |
+| 21 | `99_compile_results.R` | Compile all model tables and results | fast |
 
-Utility scripts (`00a_fill_australian_status.R`, `00b_clear_cache.R`,
-`08_labellum_discrepancy_check.R`) are not part of the main pipeline and
-can be run independently as needed.
+Utility / diagnostic scripts (not part of the main sequence):
+`00a_fill_australian_status.R`, `00b_clear_cache.R`,
+`08_labellum_discrepancy_check.R`, and `17_cv_by_island.R` (an exploratory
+CV-by-island signal analysis reported only in internal notes).
 
 ---
 
-## Data
+## Data provenance
 
 Raw floral measurements were compiled from:
 
-> Ackerman JD (2014) *Orchid Flora of the Greater Antilles*. New York Botanical
-> Garden Press, New York.
+> Ackerman JD (2014) *Orchid Flora of the Greater Antilles.* Memoirs of the New York
+> Botanical Garden 109. New York Botanical Garden Press, Bronx, NY.
 
-The file `data/raw/Orchid_list_FINAL_filled.csv` contains species-level CV
-estimates derived from published measurement ranges, IUCN conservation status,
-and geographic region assignments. The dataset is restricted to Caribbean species
-(n = 240) for all analyses.
+`data/` contains **derived** quantities (species-level CVs computed from published
+measurement ranges), IUCN conservation status, and geographic-range codings. The
+original copyrighted flora is not redistributed. See `LICENSE-DATA.md`.
 
 ---
 
-## Key settings
+## Key settings (`R/00_config.R`)
 
-All analysis-wide parameters are set in `R/00_config.R`, including:
-
-- `LOCATIONS_KEEP <- c("Caribbean")` — regional filter
-- `M_IMP <- 100` — number of MICE imputations
-- `N_MCCV <- 500` — number of MCCV folds
-- `M_IMP_PER_FOLD <- 20` — imputations averaged per fold
+- `LOCATIONS_KEEP` — regional filter (Caribbean)
+- `M_IMP <- 100` — MICE imputations
+- `N_MCCV <- 500` — Monte Carlo CV folds
+- `B_PERM <- 10000` — permutations for the AUC null distribution
 - `SEED` — random seed for reproducibility
-
-To extend the analysis to other regions, modify `LOCATIONS_KEEP` in `00_config.R`.
 
 ---
 
 ## Dependencies
 
-All analyses were conducted in R. The following packages are required:
-
-```r
-# Core analysis
-mice         # Multiple imputation
-dplyr        # Data manipulation
-tidyr        # Data reshaping
-purrr        # Functional programming
-broom        # Model tidying
-
-# Model selection
-MuMIn        # BIC-based model selection
-
-# Figures
-ggplot2      # Plotting
-patchwork    # Figure composition
-
-# Utilities
-readr        # CSV reading
-stringr      # String manipulation
-```
-
-Install all dependencies with:
+R (≥ 4.3). Install the required packages:
 
 ```r
 install.packages(c(
-  "mice", "dplyr", "tidyr", "purrr", "broom",
-  "MuMIn", "ggplot2", "patchwork", "readr", "stringr"
+  # core / tidyverse + modelling
+  "mice", "dplyr", "tidyr", "purrr", "readr", "stringr", "tibble", "forcats",
+  "broom", "tidymodels", "rsample", "recipes", "yardstick",
+  # effect sizes, parallelism, output
+  "effsize", "furrr", "future", "scales", "glue", "openxlsx",
+  # figures
+  "ggplot2",
+  # phylogenetics
+  "ape", "rotl", "phylolm", "phyr", "caper", "phytools", "lme4", "nlme"
 ))
 ```
 
----
-
-## Reproducibility notes
-
-- The `cache/` directory is not tracked in this repository. On a fresh clone,
-  all cache objects will be regenerated by running the pipeline in order.
-  Steps `02_imputation.R` and `05b_mccv_evaluation.R` are the most
-  time-consuming and should be run sequentially before downstream scripts.
-- All random processes use seeds set in `00_config.R` to ensure reproducibility.
-- Figure output directories (`output/figures/`) are tracked as empty folders.
-  Figures are regenerated by running `06_figures.R` and `fig3_marginal_effects.R`
-  after the full pipeline has completed.
-
----
-
-## Output files
-
-| File | Script | Description |
-|------|--------|-------------|
-| `output/tables/marginal_OR.csv` | `04_inference.R` | Pooled marginal ORs, all traits |
-| `output/tables/bic_variable_inclusion_full.csv` | `03_model_selection.R` | BIC inclusion weights |
-| `output/tables/priority_list.csv` | `07_priority_list.R` | Ranked unassessed species |
-| `output/tables/labellum_check_correlation.csv` | `08_labellum_discrepancy_check.R` | Labellum trait correlations |
-| `output/tables/labellum_check_missingness.csv` | `08_labellum_discrepancy_check.R` | Labellum missingness by status |
-| `output/figures/fig1_variable_inclusion.*` | `06_figures.R` | Figure 1 |
-| `output/figures/fig2_marginal_OR.*` | `06_figures.R` | Figure 2 |
-| `output/figures/fig3_marginal_effects.*` | `fig3_marginal_effects.R` | Figure 3 |
-| `output/figures/fig4_permutation_null.*` | `06_figures.R` | Figure 4 |
-| `output/figures/fig5_mccv_performance.*` | `06_figures.R` | Figure 5 |
+All random processes use seeds set in `00_config.R`.
 
 ---
 
 ## License
 
-Code is released under the MIT License. Raw data are derived from Ackerman (2014)
-and should be cited accordingly; redistribution of the raw measurements is subject
-to the terms of the original publication.
+- **Code** (`R/`, `ackerman_distribution/*.R`): MIT — see `LICENSE`.
+- **Data and figures** (`data/`, `output/`, `ackerman_distribution/island_covariate.csv`):
+  CC-BY-4.0 — see `LICENSE-DATA.md`.
+
+## Citation
+
+See `CITATION.cff`. Please cite both this archive (Zenodo DOI, once minted) and the
+associated article.
