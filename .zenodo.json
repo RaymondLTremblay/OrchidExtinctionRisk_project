@@ -1,11 +1,11 @@
 {
   "upload_type": "software",
   "title": "OrchidExtinctionRisk: code and data for \"Inherently at Risk: Low floral morphological variability predicts conservation risk\" (Caribbean Orchidaceae)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "language": "eng",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "description": "<p>Reproducible analysis pipeline, derived data, and generated figures accompanying the article <em>Inherently at Risk: Low floral morphological variability predicts conservation risk</em> (Cambridge Prisms: Extinction). The study evaluates whether reduced within-species floral morphological variability (species-level coefficients of variation, CV, for seven floral dimensions) is associated with elevated conservation risk in Caribbean orchids (n = 240 species), using class-weighted logistic regression across m = 100 multiple imputations, complete-subset BIC model selection, Monte Carlo cross-validation, a permutation test, phylogenetic re-analysis (Open Tree of Life), a single-island-endemism covariate, and collinearity and missingness diagnostics.</p><p><strong>Source code</strong> is licensed MIT (see LICENSE); <strong>data and figures</strong> are licensed CC-BY-4.0 (see LICENSE-DATA.md). Raw floral measurements are derived from Ackerman (2014), <em>Orchid Flora of the Greater Antilles</em>; the original flora is not redistributed here.</p>",
+  "description": "<p>Reproducible analysis pipeline, derived data, and generated figures accompanying the article <em>Inherently at Risk: Low floral morphological variability predicts conservation risk</em> (Cambridge Prisms: Extinction; manuscript EXT-2026-0015). The study evaluates whether reduced within-species floral morphological variability &mdash; species-level coefficients of variation (CV) for seven floral dimensions &mdash; is associated with elevated conservation risk in Caribbean orchids (<em>n</em> = 240 species).</p><p><strong>Core pipeline:</strong> class-weighted logistic regression across <em>m</em> = 100 multiple imputations (MICE), complete-subset BIC model selection over all 127 predictor subsets, Monte Carlo cross-validation (<em>N</em> = 500), and a 10,000-permutation test of discrimination.</p><p><strong>Robustness analyses added during peer review, each addressing a specific reviewer concern:</strong> (i) phylogenetic non-independence &mdash; the Fritz &amp; Purvis <em>D</em> statistic on an Open Tree of Life phylogeny, plus the full 127-model re-selection under phylogenetic logistic regression and two mixed-model frameworks; (ii) confounding by geographic range &mdash; a single-island-endemism covariate, under which the perianth-variability signal survives and strengthens; (iii) predictor collinearity &mdash; Spearman rank correlations and variance inflation factors; (iv) missing data &mdash; a full missingness analysis with robustness confirmed across three imputation strategies; and (v) trait synergy &mdash; targeted interaction models among the leading traits.</p><p><strong>Source code</strong> is licensed MIT (see LICENSE); <strong>data and figures</strong> are licensed CC-BY-4.0 (see LICENSE-DATA.md). Raw floral measurements are derived from Ackerman (2014), <em>Orchid Flora of the Greater Antilles</em>; the original flora is not redistributed here.</p>",
   "keywords": [
     "intraspecific trait variation",
     "floral morphology",
@@ -20,9 +20,21 @@
     "Caribbean"
   ],
   "creators": [
-    { "name": "Tremblay, Raymond L.", "affiliation": "Department of Biology, University of Puerto Rico, Humacao, Puerto Rico, USA" },
-    { "name": "Leon-Rodríguez, Axel", "affiliation": "Department of Biological Sciences, Northern Illinois University, DeKalb, Illinois, USA" },
-    { "name": "Colon-Miranda, Jose D.", "affiliation": "Department of Biology, University of Puerto Rico, Humacao, Puerto Rico, USA" },
-    { "name": "Melendez Hebib, Valeria", "affiliation": "USDA Children's Nutrition Research Center, Department of Pediatrics, Baylor College of Medicine, Houston, Texas, USA" }
+    {
+      "name": "Tremblay, Raymond L.",
+      "affiliation": "Department of Biology, University of Puerto Rico, Humacao, Puerto Rico, USA"
+    },
+    {
+      "name": "Leon-Rodríguez, Axel",
+      "affiliation": "Department of Biological Sciences, Northern Illinois University, DeKalb, Illinois, USA"
+    },
+    {
+      "name": "Colon-Miranda, Jose D.",
+      "affiliation": "Department of Biology, University of Puerto Rico, Humacao, Puerto Rico, USA"
+    },
+    {
+      "name": "Melendez Hebib, Valeria",
+      "affiliation": "USDA Children's Nutrition Research Center, Department of Pediatrics, Baylor College of Medicine, Houston, Texas, USA"
+    }
   ]
 }

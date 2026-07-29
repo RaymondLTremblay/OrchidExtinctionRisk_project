@@ -1,0 +1,8 @@
+trait,cliff_d,strat_perm_p,strat_WY_maxT
+sepal_w,-0.103,0.7942,0.9702
+sepal_l,0.083,0.4315,0.9919
+petal_w,0.281,0.0056,0.1752
+petal_l,0.113,0.3951,0.9513
+labellum_l,0.135,0.2519,0.8858
+labellum_w,0.286,0.0314,0.1632
+column_l,0.065,0.6041,0.998

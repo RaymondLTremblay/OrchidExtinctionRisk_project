@@ -1,0 +1,9 @@
+trait,re,re_variance
+Cv_un_petal_l,phylo,2.511867831068884e-12
+Cv_un_petal_l,genus,0.5755698232969735
+Cv_un_sepal_w,phylo,6.889863457243476e-9
+Cv_un_sepal_w,genus,0.635009765625
+Cv_un_labellum_l,phylo,1.8654094741499014e-9
+Cv_un_labellum_l,genus,0.628323078271821
+Cv_un_column_l,phylo,2.101835380841541e-10
+Cv_un_column_l,genus,0.6825851800385863

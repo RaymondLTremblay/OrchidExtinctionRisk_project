@@ -1,0 +1,4 @@
+metric,value,note
+ROC_AUC,0.5509,chance = 0.500
+PR_AUC,0.3342,values above naive baseline are informative
+PR_naive_baseline,0.274,prevalence of Threatened in test set

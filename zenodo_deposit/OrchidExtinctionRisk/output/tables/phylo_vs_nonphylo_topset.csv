@@ -1,0 +1,128 @@
+features,nonphylo_rank,nonphylo_dBIC,phylo_rank,phylo_dBIC
+Cv_un_labellum_l,3,1.5818,1,0
+Cv_un_petal_l,1,0,2,1.6494820541545607
+Cv_un_sepal_l,6,3.9201,3,1.8451863078706197
+Cv_un_labellum_w,10,4.3577,4,2.2356652225088567
+Cv_un_sepal_w,2,1.3428,5,2.544179089225338
+Cv_un_petal_w + Cv_un_labellum_l,20,5.8717,6,3.9379535450452465
+Cv_un_labellum_l + Cv_un_column_l,16,4.8339,7,3.9596784259654783
+Cv_un_column_l,22,6.1114,8,4.277065486690503
+Cv_un_petal_l + Cv_un_labellum_l,7,3.9846,9,4.448565779564035
+Cv_un_sepal_w + Cv_un_labellum_l,11,4.3733,10,4.476592714836926
+Cv_un_sepal_l + Cv_un_labellum_l,23,6.1154,11,4.718946171726969
+Cv_un_sepal_w + Cv_un_petal_w,15,4.6181,12,4.745024108444682
+Cv_un_labellum_l + Cv_un_labellum_w,18,5.7485,13,4.77948404681095
+Cv_un_petal_l + Cv_un_column_l,4,2.8372,14,5.191312044124373
+Cv_un_sepal_l + Cv_un_petal_l,8,4.1068,15,5.239722223891903
+Cv_un_petal_l + Cv_un_labellum_w,9,4.3044,16,5.517888849068385
+Cv_un_petal_w + Cv_un_petal_l,14,4.5899,17,5.5815126016809415
+Cv_un_sepal_w + Cv_un_petal_l,5,3.2355,18,5.605594738286072
+Cv_un_petal_w + Cv_un_labellum_w,53,8.8599,19,5.734278064024068
+Cv_un_petal_w,21,5.9433,20,5.828220641439401
+Cv_un_sepal_l + Cv_un_petal_w,50,8.5583,21,5.895113515369985
+Cv_un_sepal_w + Cv_un_labellum_w,17,5.5193,22,5.942505831932891
+Cv_un_sepal_l + Cv_un_labellum_w,35,7.7245,23,5.956520512862056
+Cv_un_sepal_l + Cv_un_column_l,36,7.8326,24,5.976169111525877
+Cv_un_sepal_w + Cv_un_sepal_l,19,5.8508,25,6.260952706107247
+Cv_un_sepal_w + Cv_un_column_l,13,4.569,26,6.270909173863089
+Cv_un_labellum_w + Cv_un_column_l,37,8.0204,27,6.277545862544258
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_labellum_l,28,7.0262,28,6.7391050243996915
+Cv_un_petal_w + Cv_un_column_l,65,10.3049,29,7.4962442861770455
+Cv_un_petal_l + Cv_un_labellum_l + Cv_un_column_l,27,6.3639,30,7.837442837947862
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_labellum_w,46,8.3624,31,7.884788416794066
+Cv_un_petal_w + Cv_un_labellum_l + Cv_un_column_l,58,9.2509,32,7.916872261441142
+Cv_un_sepal_w + Cv_un_labellum_l + Cv_un_column_l,24,6.252,33,8.144699362327714
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_petal_l,25,6.2924,34,8.230839915666735
+Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,55,8.9907,35,8.278328184753263
+Cv_un_sepal_l + Cv_un_labellum_l + Cv_un_column_l,54,8.9332,36,8.314513281739977
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w,56,9.1532,37,8.39974648229395
+Cv_un_petal_l + Cv_un_labellum_w + Cv_un_column_l,26,6.3456,38,8.426595665531806
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_labellum_l,69,10.4119,39,8.502974101428379
+Cv_un_petal_w + Cv_un_labellum_l + Cv_un_labellum_w,62,10.1327,40,8.605111464771312
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_column_l,42,8.2567,41,8.645036351897659
+Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l,45,8.318,42,8.71500543428624
+Cv_un_sepal_l + Cv_un_petal_l + Cv_un_labellum_l,38,8.1133,43,8.79514006748255
+Cv_un_sepal_l + Cv_un_petal_l + Cv_un_column_l,29,7.0309,44,8.843891840743765
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l,51,8.6166,45,9.122683934423748
+Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w,39,8.2081,46,9.169347984516975
+Cv_un_sepal_w + Cv_un_labellum_l + Cv_un_labellum_w,49,8.4015,47,9.208757676083053
+Cv_un_sepal_l + Cv_un_petal_l + Cv_un_labellum_w,48,8.3873,48,9.230297042859348
+Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_w,52,8.8028,49,9.247326540758309
+Cv_un_sepal_l + Cv_un_labellum_w + Cv_un_column_l,64,10.2502,50,9.263022061254304
+Cv_un_sepal_w + Cv_un_petal_l + Cv_un_column_l,12,4.404,51,9.293199258828423
+Cv_un_sepal_w + Cv_un_petal_l + Cv_un_labellum_l,32,7.2925,52,9.345904516431744
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_labellum_l,57,9.1875,53,9.35142782700649
+Cv_un_sepal_l + Cv_un_labellum_l + Cv_un_labellum_w,67,10.3144,54,9.361489988304044
+Cv_un_petal_w + Cv_un_petal_l + Cv_un_column_l,31,7.2291,55,9.383064611888898
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_labellum_w,92,12.2394,56,9.635644524923691
+Cv_un_sepal_w + Cv_un_labellum_w + Cv_un_column_l,34,7.618,57,9.667779043356973
+Cv_un_sepal_w + Cv_un_petal_l + Cv_un_labellum_w,33,7.3986,58,9.75389550671747
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_column_l,44,8.2823,59,9.944367052142496
+Cv_un_petal_w + Cv_un_labellum_w + Cv_un_column_l,95,12.5155,60,9.992618637773262
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_labellum_w,61,10.102,61,10.149865368367443
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_column_l,87,11.9983,62,10.2424588326935
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_l,30,7.0586,63,10.242616356886884
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_labellum_l + Cv_un_column_l,60,9.6542,64,10.578959694640929
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l,63,10.1632,65,11.204751922745345
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_labellum_l + Cv_un_labellum_w,79,11.304,66,11.49207563282846
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_labellum_l,83,11.7911,67,11.51687064646552
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_labellum_w + Cv_un_column_l,76,10.9177,68,11.83899016048494
+Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_column_l,73,10.7457,69,11.982732875881709
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_w,70,10.4997,70,12.249701718517883
+Cv_un_sepal_l + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_column_l,71,10.6067,71,12.289110680560327
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_labellum_l + Cv_un_column_l,101,13.2853,72,12.313548196025039
+Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_w + Cv_un_column_l,75,10.8636,73,12.334670313180055
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_labellum_w,99,13.037,74,12.381257480567143
+Cv_un_petal_w + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,102,13.4482,75,12.412857244059154
+Cv_un_sepal_w + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,68,10.4013,76,12.417449954510204
+Cv_un_sepal_l + Cv_un_petal_l + Cv_un_labellum_w + Cv_un_column_l,72,10.6139,77,12.4729080211753
+Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,66,10.3082,78,12.522277178081907
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l,59,9.6418,79,12.556349575083544
+Cv_un_sepal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_column_l,41,8.2283,80,12.57537582139409
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_column_l,88,12.1188,81,12.630858860985853
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_petal_l + Cv_un_column_l,43,8.2645,82,12.66678963401327
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_labellum_l + Cv_un_column_l,74,10.7982,83,12.69440502188175
+Cv_un_sepal_w + Cv_un_petal_l + Cv_un_labellum_w + Cv_un_column_l,40,8.2085,84,12.726431855196381
+Cv_un_sepal_l + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,98,13.0012,85,12.747094980711125
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l,94,12.3673,86,12.793437461720174
+Cv_un_sepal_l + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w,93,12.2712,87,13.06004965417145
+Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w,96,12.6137,88,13.098357857671317
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_labellum_w + Cv_un_column_l,82,11.4998,89,13.157848748082472
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_w,97,12.8385,90,13.19416401574
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_column_l,81,11.4157,91,13.210199420995139
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_labellum_l + Cv_un_labellum_w,109,14.703,92,13.214807789887601
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_labellum_w + Cv_un_column_l,110,14.7235,93,13.33187408955797
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_l + Cv_un_labellum_l,77,11.0917,94,13.576903310040336
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_l + Cv_un_column_l,47,8.3808,95,13.606622985678513
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_labellum_l + Cv_un_labellum_w,100,13.2242,96,13.749836844972037
+Cv_un_sepal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w,80,11.4069,97,13.872233685202872
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_l + Cv_un_labellum_w,78,11.0988,98,14.278603102365963
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,104,13.7663,99,15.020078852387854
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_column_l,86,11.9543,100,15.338078894129751
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_labellum_l + Cv_un_column_l,106,14.2455,101,15.443473138378465
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_column_l,113,14.9567,102,16.0653912388876
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_labellum_l + Cv_un_labellum_w,120,16.072,103,16.127263566261973
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w,107,14.451,104,16.18668237393902
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_w + Cv_un_column_l,84,11.8977,105,16.33377257259417
+Cv_un_sepal_l + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,108,14.5612,106,16.362269583439797
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_w + Cv_un_column_l,115,15.1071,107,16.4430175518344
+Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,111,14.742,108,16.666636349539374
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_l + Cv_un_labellum_w + Cv_un_column_l,91,12.2352,109,16.753898132743075
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_labellum_w + Cv_un_column_l,114,15.0225,110,16.763288883886275
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,112,14.8725,111,16.80808232647547
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_column_l,85,11.9316,112,16.819577719576756
+Cv_un_sepal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,89,12.129,113,17.005691952953356
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l,103,13.53,114,17.013784022561907
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_column_l,90,12.2174,115,17.134309017503654
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_w,105,13.8256,116,17.156986726054896
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w,122,16.6232,117,17.320073119295188
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,123,17.4021,118,17.3221253795534
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w,116,15.1095,119,19.17358238425564
+Cv_un_sepal_w + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,119,15.7726,120,20.026620836049744
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_w + Cv_un_column_l,117,15.6419,121,20.342384561244756
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_column_l,118,15.6479,122,20.46836197047267
+Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,126,18.9542,123,20.92877310773389
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,121,16.1489,124,21.2990367137877
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,125,18.2852,125,21.333488843518353
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w,124,17.7732,126,22.15383639505103
+Cv_un_sepal_w + Cv_un_sepal_l + Cv_un_petal_w + Cv_un_petal_l + Cv_un_labellum_l + Cv_un_labellum_w + Cv_un_column_l,127,19.4996,127,25.726513242559264

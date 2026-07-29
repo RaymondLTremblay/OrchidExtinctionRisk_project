@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
 title: "OrchidExtinctionRisk: code and data for \"Inherently at Risk: Low floral morphological variability predicts conservation risk\""
-version: 1.0.0
+version: 1.0.1
 type: software
 license: MIT
 repository-code: "https://github.com/RaymondLTremblay/OrchidExtinctionRisk_project"
@@ -25,5 +25,4 @@ keywords:
   - extinction risk
   - Orchidaceae
   - Caribbean
-# After minting on Zenodo, add:
-# doi: 10.5281/zenodo.XXXXXXX
+doi: 10.5281/zenodo.21418755

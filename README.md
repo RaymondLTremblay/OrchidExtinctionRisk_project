@@ -14,7 +14,7 @@ regression, complete-subset BIC model selection (127 candidate models), Monte Ca
 cross-validation (*N* = 500), a permutation test, a phylogenetic re-analysis, a
 single-island-endemism covariate, and collinearity and missingness diagnostics.
 
-**Data/code DOI:** _to be inserted on Zenodo publication_ (`10.5281/zenodo.XXXXXXX`).
+**Data/code DOI (concept):** [10.5281/zenodo.21418755](https://doi.org/10.5281/zenodo.21418755) — resolves to the latest published version.
 
 ---
 
@@ -133,5 +133,5 @@ All random processes use seeds set in `00_config.R`.
 
 ## Citation
 
-See `CITATION.cff`. Please cite both this archive (Zenodo DOI, once minted) and the
-associated article.
+See `CITATION.cff`. Please cite both this archive (Zenodo concept DOI
+`10.5281/zenodo.21418755`) and the associated article.

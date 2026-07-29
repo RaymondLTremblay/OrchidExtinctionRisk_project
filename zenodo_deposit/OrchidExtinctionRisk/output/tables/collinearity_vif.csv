@@ -1,0 +1,8 @@
+trait,VIF_linear,VIF_rank_based
+Cv_un_sepal_w,1.728,2.034
+Cv_un_sepal_l,3.019,3.389
+Cv_un_petal_w,1.692,1.956
+Cv_un_petal_l,4.045,4.805
+Cv_un_labellum_l,4.79,4.372
+Cv_un_labellum_w,3.054,3.681
+Cv_un_column_l,2.141,2.604

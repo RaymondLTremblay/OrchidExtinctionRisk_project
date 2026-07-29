@@ -1,0 +1,8 @@
+trait,Cv_un_sepal_w,Cv_un_sepal_l,Cv_un_petal_w,Cv_un_petal_l,Cv_un_labellum_l,Cv_un_labellum_w,Cv_un_column_l
+Cv_un_sepal_w,1,0.565,0.562,0.577,0.55,0.472,0.549
+Cv_un_sepal_l,0.565,1,0.363,0.807,0.572,0.439,0.585
+Cv_un_petal_w,0.562,0.363,1,0.489,0.553,0.559,0.537
+Cv_un_petal_l,0.577,0.807,0.489,1,0.747,0.613,0.653
+Cv_un_labellum_l,0.55,0.572,0.553,0.747,1,0.8,0.618
+Cv_un_labellum_w,0.472,0.439,0.559,0.613,0.8,1,0.658
+Cv_un_column_l,0.549,0.585,0.537,0.653,0.618,0.658,1

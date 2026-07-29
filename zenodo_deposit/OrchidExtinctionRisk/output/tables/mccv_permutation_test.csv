@@ -1,0 +1,2 @@
+observed_mean_roc_auc,perm_mean_null_auc,perm_sd_null_auc,perm_null_ci_lo,perm_null_ci_hi,p_value_permutation,n_permutations,n_folds_per_perm
+0.5775509433962265,0.49988017694156356,0.04291535786934691,0.4338955298099546,0.5938168315914047,0.0531,10000,20

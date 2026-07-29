@@ -1,0 +1,13 @@
+trait,model,term,OR,p
+Cv_un_petal_l,CV alone,CV,0.607,0.0462
+Cv_un_petal_l,CV + island,CV,0.334,0.0172
+Cv_un_petal_l,CV + island,single_island,32.753,8.06e-12
+Cv_un_sepal_w,CV alone,CV,0.549,0.105
+Cv_un_sepal_w,CV + island,CV,0.392,0.0419
+Cv_un_sepal_w,CV + island,single_island,27.313,1.07e-12
+Cv_un_labellum_l,CV alone,CV,0.69,0.0992
+Cv_un_labellum_l,CV + island,CV,0.444,0.0213
+Cv_un_labellum_l,CV + island,single_island,32.773,1.63e-11
+Cv_un_column_l,CV alone,CV,0.9,0.59
+Cv_un_column_l,CV + island,CV,0.869,0.586
+Cv_un_column_l,CV + island,single_island,23.188,3.47e-13
